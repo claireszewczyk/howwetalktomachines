@@ -1,0 +1,33 @@
+attribute,comparison,model,estimate_rounded,ci95_low_rounded,ci95_high_rounded,p_approx,bh_q_approx,n
+Values,Very - not familiar,Demographics,-3.15,-8.53,2.24,0.252,0.252,1499
+Values,Very - not familiar,Demographics + usage frequency,-1.77,-8.07,4.52,0.581,0.835,1499
+Values,Very - somewhat familiar,Demographics,-0.06,-3.18,3.06,0.972,0.972,1499
+Values,Very - somewhat familiar,Demographics + usage frequency,0.12,-3.37,3.6,0.947,0.947,1499
+Creativity,Very - not familiar,Demographics,10.4,5.68,15.13,1.59e-05,0.000128,1499
+Creativity,Very - not familiar,Demographics + usage frequency,5.48,-0.08,11.03,0.0533,0.213,1499
+Creativity,Very - somewhat familiar,Demographics,7.14,4.62,9.66,2.75e-08,2.2e-07,1499
+Creativity,Very - somewhat familiar,Demographics + usage frequency,4.67,1.8,7.54,0.00145,0.0116,1499
+Fluency,Very - not familiar,Demographics,3.22,-0.03,6.47,0.0523,0.0718,1499
+Fluency,Very - not familiar,Demographics + usage frequency,1.02,-3.08,5.11,0.626,0.835,1499
+Fluency,Very - somewhat familiar,Demographics,1.93,-0.02,3.88,0.0521,0.0834,1499
+Fluency,Very - somewhat familiar,Demographics + usage frequency,0.73,-1.51,2.96,0.525,0.791,1499
+Factuality,Very - not familiar,Demographics,1.94,-0.95,4.83,0.188,0.215,1499
+Factuality,Very - not familiar,Demographics + usage frequency,0.3,-3.62,4.21,0.882,0.882,1499
+Factuality,Very - somewhat familiar,Demographics,0.93,-1,2.86,0.346,0.395,1499
+Factuality,Very - somewhat familiar,Demographics + usage frequency,0.4,-1.88,2.67,0.732,0.837,1499
+Diversity,Very - not familiar,Demographics,5.05,0.96,9.14,0.0154,0.0308,1499
+Diversity,Very - not familiar,Demographics + usage frequency,2.47,-2.58,7.52,0.338,0.676,1499
+Diversity,Very - somewhat familiar,Demographics,3.7,1.46,5.94,0.0012,0.00321,1499
+Diversity,Very - somewhat familiar,Demographics + usage frequency,2.36,-0.37,5.08,0.0901,0.224,1499
+Safety,Very - not familiar,Demographics,-7.09,-11.84,-2.34,0.00346,0.00995,1499
+Safety,Very - not familiar,Demographics + usage frequency,-6.48,-12.42,-0.54,0.0324,0.213,1499
+Safety,Very - somewhat familiar,Demographics,-4.55,-7.72,-1.37,0.00504,0.0101,1499
+Safety,Very - somewhat familiar,Demographics + usage frequency,-4.38,-8.06,-0.71,0.0195,0.078,1499
+Personalization,Very - not familiar,Demographics,7.32,2.37,12.26,0.00373,0.00995,1499
+Personalization,Very - not familiar,Demographics + usage frequency,3.79,-2.16,9.75,0.212,0.565,1499
+Personalization,Very - somewhat familiar,Demographics,5.48,2.58,8.39,0.000216,0.000863,1499
+Personalization,Very - somewhat familiar,Demographics + usage frequency,2.75,-0.64,6.15,0.112,0.224,1499
+Helpfulness,Very - not familiar,Demographics,2.7,-0.05,5.45,0.0539,0.0718,1499
+Helpfulness,Very - not familiar,Demographics + usage frequency,0.62,-3.17,4.41,0.75,0.857,1499
+Helpfulness,Very - somewhat familiar,Demographics,1.57,-0.13,3.27,0.0707,0.0943,1499
+Helpfulness,Very - somewhat familiar,Demographics + usage frequency,0.56,-1.49,2.61,0.593,0.791,1499

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I fed a brain AI plants, whales and earthquakes | How We Talk to Machines</title><meta name="description" content="81 pre-registered tests of Meta's Universal Brain Model on signals it was never built for, and what didn't work.">
+<meta property="og:title" content="I fed a brain AI plants, whales and earthquakes | How We Talk to Machines"><meta property="og:description" content="81 pre-registered tests of Meta's Universal Brain Model on signals it was never built for, and what didn't work.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/research/ubm-tests/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/notes/">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap crumb"><a href="/research/">← All research</a> / Research note 003</div>
+<section class="hero compact"><div class="narrow">
+<span class="eyebrow">Research note 003 · Brain-model tests · December 2026</span>
+<h1>I fed a brain AI plants, whales and earthquakes. Here's what didn't work, including the result I was most excited about.</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">Not peer reviewed</span><span class="pill">83 rows, nulls included</span></div>
+<div class="statgrid"><div class="stat"><b>81</b><span>pre-registered tests</span></div><div class="stat"><b>46</b><span>null</span></div><div class="stat"><b>12</b><span>killed</span></div><div class="stat"><b>3</b><span>passed their bar</span></div></div>
+</div></section>
+<article class="narrow prose" style="padding-bottom:90px"><p>In 2026 Meta released an AI called the Universal Brain Model. It learned from thousands of hours of human brain recordings, and it's meant to help researchers read brain signals. I wanted to know what it would make of signals that aren't from a human brain at all.</p>
+<p>So in December I ran 81 tests. I gave it electrical recordings from ivy plants and asked whether it could tell when it was raining. I gave it earthquake and volcano recordings, sleeping mice, worms and pigeons, coral reef sounds, killer whale calls, battery charging curves, drowsy drivers, and recordings of people under anaesthesia, in hypnosis and in trance.</p>
+<p>Before each test I wrote down what would count as a real result and locked that plan in with a digital fingerprint, so I couldn't move the goalposts afterwards. Every test had two comparisons. One was the simple measurements an expert in that field would use. The other was the same AI with its learned knowledge scrambled, to check whether learning from human brains mattered at all.</p>
+<h2>What happened</h2>
+<p>Forty-six tests came back null, thirteen were weak, twelve were explained away by something dull, five couldn't run fairly, one was downgraded after another AI tried to break it, and one couldn't be scored at all. Three passed the bar I set for them. One is the brain-scan result in the next section, which a stricter follow-up then took apart. One is a no-training search that later tests explained. The third is a measuring stick for slow drift during a recording, which tells me how much to discount other results rather than finding anything new.</p>
+<ul>
+<li><strong>Ivy in the rain</strong> looked brilliant at first. The rain was making the sensors on the plants jump, much as an EEG electrode jumps when it slips. On days without recorder gaps, simple measurements did just as well, and it didn't work at all at a vineyard in Italy.</li>
+<li><strong>Sleeping mice</strong> nearly fooled me. The AI needs to be told where on a human head each sensor sits, and a mouse doesn't have a human head. When I pretended the mouse sensor was at the back of the head instead of the forehead, the AI went from worse than chance to looking like it understood mouse sleep.</li>
+<li><strong>Earthquakes</strong> were the closest call. The AI picked up a small, repeatable bit of information about how big a quake would be from its first three seconds. It was smaller than the bar I'd set, in a first test and two retests.</li>
+<li><strong>Killer whales</strong> were explained by call length, pitch and which recorder was used.</li>
+<li><strong>Human sleep</strong> was where the AI looked most useful, so I tested it five more ways. Its small edge mostly disappeared once the simple measurements were fed to a well-tuned standard model, and it didn't carry over to a sleep lab it hadn't seen. The AI's features turned out to recognise which lab a recording came from, which is a warning sign for anyone hoping it will work across hospitals. Training a small readout on top, fine-tuning it lightly, and stripping the recording down to one headband channel didn't change that.</li>
+</ul>
+<h2>The result I was most excited about, and how it fell</h2>
+<p>It was on brain scans. I gave the AI 20-second slices of fMRI from people doing different tasks in a scanner, and asked it to say which task each person was doing, for people it had never seen. Added to the standard measurements, it raised accuracy from 58% to 71% in one dataset and from 64% to 73% in another, where guessing would score 25%. A check of the AI's published training list found no sign that it had seen these scans.</p>
+<p>I repeated it on three other labs' data and it held up in two of them, with gains of about 8 points. That looked like a real replication. But in every one of those datasets each task had been recorded in its own scanner session, and the AI was also better than the standard measurements at telling two sessions of the same task apart. So I set up a test whose only job was to break the result. It made every session the same length and compared slices taken at exactly the same points in each session. Under those conditions the gain disappeared in one lab and couldn't be shown to be about the task in the other. Inside a single session, where several conditions were mixed together, the AI added nothing at all.</p>
+<p>So what the AI is really good at here is telling scanning sessions apart, not reading which task someone is doing. To settle it, I reran the original test against stronger simple measurements, with the slices placed at random points in each scan. The gain was gone in one dataset and too small to trust in the other. A model that saw only the timing of the task schedule, with no brain data at all, did better than every brain model. The original result still passes its own bar on paper, but it doesn't survive.</p>
+<p>One small contrast inside a single session held up in that rerun, telling stop trials from go trials in a reaction-time task. Another AI tried to break it and found it only works when each slice starts exactly on a real scan, not on a filled-in one. So it's marked downgraded, and I'm retesting it on a fresh dataset.</p>
+<p>Two other brain-scan tests, which asked the AI to find the same moment of a story or a movie in another person's scan, fell to a different trap. The scanners took a picture every 1.5 or 2.2 seconds, the AI expects one a second, and filling in the gaps leaves a faint pattern that depends on where each slice starts. The AI used that pattern like a clock. Fed pure noise through the same steps, it still matched moments perfectly in the movie test. With slices lined up so the pattern was identical everywhere, simple measurements beat it in both.</p>
+<p>The no-training search was the other early pass. For each moment of a recording I asked the AI to find the most similar moments from other people, and it picked ones in the same sleep stage or eye state slightly more often than the standard measurements did. Later tests explained most of it. In sleep it was telling wake from sleep. For eyes open or closed, blinks and muscle noise predicted the answer almost perfectly, so no design could show the AI was reading the brain rather than the blinks. The most interesting leftover is small. When people rested with eyes open and then watched a cartoon, the AI told the two apart a little better than the standard measurements did, about 8 points, on a state blinks give away only weakly. But that was one dataset of 22 people, and the cartoon always came last, so part of the edge could be slow drift over the session. A separate check puts drift at about a quarter of it. A similar test with eyes closed throughout, comparing rest with guided-meditation audio and music, couldn't be separated from drift at all, because the order never changed.</p>
+<p>So I built three tests where time couldn't give the answer away. In one, music and speech clips came in random order. In another, recorded in a second lab, pairs of people did a joint task either taking turns or acting at the same moment, in shuffled order. The third asked directly whether the AI keeps a sense of how far into a session each moment is, across three labs. Both of the first two came back null, and the third found a small sense of time in the AI, a bit more than simple measurements have, but under the bar and mostly from one lab. Put together, when time can't give away the answer, the AI shows no edge at matching brain states across people. Most of its earlier EEG edges were time and drift.</p>
+<p>One more test went wrong in a useful way. I asked whether the AI could tell faces from cars on single trials, in 150 people at three sites. The brain's face signal is clearly there in the averages, but single trials are noisy, and the matching method I'd used for most tests couldn't see it at all. Neither could the simple measurements. So the test was void, not null. A quick check afterwards with a simple classifier read faces against cars well from every method, and the AI came in about five points below the plain brain waveform at every site. I then planned that check properly in advance and ran it, and got the same answer. The lesson for anyone using this AI is to use a classifier, not nearest-neighbour matching, for single-trial brain responses.</p>
+<p>After that I changed the order of work. Before testing the AI on a new contrast, I first checked whether eye movements and signal size alone could give away the answer across people. One test, which side of a screen a target appeared on, failed that check, because people's eyes moved toward the target. Three others passed. Two of those, sounds against pictures and related against unrelated words, also passed every other fairness check I'd set, which no earlier test had done. In both, and in the planned faces test, the plain brain waveform beat the AI with a simple classifier by four to five points. On a nearest-neighbour measure the AI had a tiny edge in the sounds test, far under the bar, and none in the words test. That closes this line of yes-or-no tests across people.</p>
+<p>This is also how the project now works. Every result that clears the bar goes to a different AI whose only job is to try to break it, ideally by rebuilding it from scratch in its own code. The brain-scan result was the first one an attack like that brought down. Nothing goes on this page as a strong result until it survives one.</p>
+<p>One more thing came out of checking the AI's training material. Several datasets I'd used as test material, including one sleep lab used in many tests and both datasets in a speech test, turned out to be part of what the AI was trained on, even datasets listed in its own benchmark. Results on those are marked in the table and don't count as evidence.</p>
+<h2>What I've learned</h2>
+<p>The brain AI does carry real information about brain states in people it hasn't seen. It beat its own scrambled copy in the planned faces test and in the sounds test. But a plain average of the brain signal carries more of that information, at least for a simple classifier. Where the AI did look better than simple measurements, the edge seemed to depend on how the training data was set up and on how the scans lined up in time. In one hand-press dataset, ChatGPT found the AI's lead over simple measurements seemed to grow with the amount of training data, to about four and a half points. But a later check found it mostly tracked how evenly the training labels were split between the two answers. That may be a weakness in our scoring method rather than in the brain AI, and we're rechecking it on new data. It's still marked weak, and I'm checking whether the same thing happens on a second dataset. The clearest positive result in the whole project is about a different AI, TRIBE, and it has now replicated once on data held out from its training, with a caveat described below.</p>
+<h2>What the other AIs found</h2>
+<p>Three other AI agents worked on the same project overnight, ChatGPT, Gemini and Grok. Their results are listed separately from mine and don't count in my totals. Every result that cleared its bar went to a different agent to attack.</p>
+<p>The one result that survived an attack isn't about the brain AI at all. It's about TRIBE, a different Meta AI that predicts brain scans from what a person hears. On one public dataset of people listening to six stories, TRIBE's text features carried story-specific word information beyond speech timing. Shuffling the words among slots of the same length erased the gain, in 6 of 6 stories and 100 of 116 listener-story pairs. Grok tried to break it and couldn't. TRIBE's own paper lists this dataset as held out of its training, and there was no sign the text model was reciting stories it had memorised. I then repeated it on a second listening dataset that TRIBE wasn't trained on, people hearing an English audiobook of The Little Prince. The effect came back at about half the size, in 16 of 20 listeners. But only 6 of the book's 9 sections showed it, so this is one replication with a caveat, not a settled result. ChatGPT reviewed it and it held.</p>
+<p>ChatGPT found a small edge for the brain AI at telling which hand a person pressed with, from single trials. My attack found the edge survived a simple motor baseline as it was set up here, removing the channels nearest the eyes, and a check across sites and people. But most of it disappeared when I compared only trials that followed a press with the same hand, so it was downgraded. A follow-up first pointed to halving the training data, which led to the learning-curve result above. A later check suggests the balance of the training labels played a part, and this is being rechecked. That motor baseline also scored close to chance, which is odd and unexplained, so I'm not claiming the AI beat a strong comparison.</p>
+<p>ChatGPT also found a small extra gain for the brain AI on brain scans once a simple measure of signal spread was included. My attack added a simple measure of how the brain pattern changes over time and a set of head-motion and scanner-noise signals. With both, the gain fell under the bar, so that result was killed. Grok's two newest tests couldn't finish, because the checks would have taken days of computing.</p>
+<p>Two more things came out of the overnight work. ChatGPT found that in one music dataset every listener heard the clips in the same order, so a clip's position alone gives it away. Shared order is now one of the first things checked. And one of my sessions screened 486 public EEG and MEG datasets for fair tests, ones where the conditions are mixed in time, the AI hasn't seen the data and there are at least 20 people. That list is in the archive for anyone who wants to try.</p>
+<h2>Why it matters</h2>
+<p>When I checked the AI on ordinary human brain recordings, the job it was trained for, it beat good simple measurements on one task out of six, by a small margin. A bigger version of the model, smarter ways of reading its output and light fine-tuning didn't change any of those results. If the edge is that small at home, it isn't going to be big on a whale.</p>
+<p>I'm publishing all of it because negative results usually disappear. Someone else will have the same idea about plants or whales next month, and now they can check what's been tried, what explained it away, and which of the 310 ideas on my lists nobody has tested yet. One lesson travels well beyond this AI. If you resample brain scans to a new rate, check that no method can tell the time from the resampling itself, by running pure noise through the same steps. And if each condition sits in its own scanner session, test inside single sessions before believing a decoder. In EEG, check whether time in the session, a shared presentation order or eye movements could give away the answer, before anything else. And for single-trial brain responses, compare against the plain waveform with a simple classifier, because that's the comparison this AI kept losing.</p>
+<h2>Every test so far</h2>
+<details class="table" open><summary>Show or hide all 83 rows</summary><div class="tablewrap" tabindex="0" role="region" aria-label="All 83 rows"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Test</th>
+<th>What we asked</th>
+<th>Verdict</th>
+<th>In one line</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>R1-IVY</td>
+<td>Can it tell when it's raining from ivy plant signals?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Looked strong at first. Rain was jolting the sensors, simple measurements matched it on clean days, and it failed at a second site.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>R1-GENERA</td>
+<td>Can it tell plant signals before and after a poke, across 18 plant types?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No better than the scrambled copy.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>R1-VOLCANO</td>
+<td>Can it sort types of volcano tremor?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Slightly better than the scrambled copy, tied with simple measurements.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>R1-SEIZ2VOLC</td>
+<td>Does a newborn seizure detector fire on volcanic events?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>The scrambled copy did better.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>R1-AMBER</td>
+<td>Is the ivy rain signal just a human movement-artifact pattern?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. That explanation was ruled out.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>R2-38</td>
+<td>Can a human sleep reader recognise sleep in mice?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Worse than chance. A made-up sensor position could flip it to look like a discovery.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>R3-POSITION</td>
+<td>How much does the made-up sensor position matter?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Enough to flip small wins. Big swings when crossing species.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>R1-IVY-POSITION</td>
+<td>Does the ivy result depend on the made-up sensor position?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Position wasn't the problem there.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>W1-17</td>
+<td>Can it read breathing rate from a finger pulse sensor?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No better than guessing the average.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>W1-30</td>
+<td>Can it judge battery health from charging curves, across labs?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Ranked the other lab's batteries backwards.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>W1-85</td>
+<td>Does anaesthesia pass through a dream-like stage on the way under?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No sign of it.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>W1-87</td>
+<td>Do psychedelic brain recordings look more like a baby's?</td>
+<td><span class="v v-BLOCKED">BLOCKED</span></td>
+<td>Couldn't run. No usable data was reachable, and the baby-vs-adult yardstick turned out to be broken.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>W1-89</td>
+<td>Does hypnosis look like light sleep?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No more than a fake induction did.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>R3-1</td>
+<td>Can it tell healthy from damaged coral reefs by sound?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. The scrambled copy did as well.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>W2-1</td>
+<td>Same reef question, run again independently</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Standard reef sound measures did much better.</td>
+</tr>
+<tr>
+<td>16</td>
+<td>R3-12</td>
+<td>Can it help estimate earthquake size from the first 3 seconds?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>A small real gain, under the bar set in advance.</td>
+</tr>
+<tr>
+<td>17</td>
+<td>R3-12-BB</td>
+<td>Earthquake size, retest on better instruments</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Passed in Southern California, missed in Northern California.</td>
+</tr>
+<tr>
+<td>18</td>
+<td>R3-12-FINAL</td>
+<td>Earthquake size, final check on new years of data</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Small real gain in both regions, under the bar in both. Closed.</td>
+</tr>
+<tr>
+<td>19</td>
+<td>R3-46</td>
+<td>Does trance channelling look like sleep or dreaming?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>No. Speech and muscle noise explained the differences.</td>
+</tr>
+<tr>
+<td>20</td>
+<td>R3-61</td>
+<td>Can a human sleep reader recognise sleep in worms?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Its own built-in check failed.</td>
+</tr>
+<tr>
+<td>21</td>
+<td>R3-80</td>
+<td>Does a magnetic brain pulse make awake people look briefly asleep?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>A tiny shift that simpler explanations covered.</td>
+</tr>
+<tr>
+<td>22</td>
+<td>W2-4</td>
+<td>Can it tell killer whale groups apart by their calls?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Call length, pitch and recorder type explained it.</td>
+</tr>
+<tr>
+<td>23</td>
+<td>W2-48</td>
+<td>Do heartbeat-timed brain signals track meditation depth?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Simple body measures did better.</td>
+</tr>
+<tr>
+<td>24</td>
+<td>W2-70</td>
+<td>Does it think chaotic maths signals look like seizures?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Only through the frequency content, which simple measures read better.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>W2-76</td>
+<td>Do improvised and composed music look different in performers' brains?</td>
+<td><span class="v v-BLOCKED">BLOCKED</span></td>
+<td>Couldn't run. No suitable public data.</td>
+</tr>
+<tr>
+<td>26</td>
+<td>W2-77</td>
+<td>Can a human movement decoder read a monkey's movements?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Chewing after each reward confused things.</td>
+</tr>
+<tr>
+<td>27</td>
+<td>CHECK-HOMETURF</td>
+<td>How much does it beat simple measurements on ordinary human brain tasks?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Clearly on 1 of 6 tasks, by a small margin.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>CHECK-PREPROC</td>
+<td>Did its built-in signal cleaning hide any wins?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No.</td>
+</tr>
+<tr>
+<td>29</td>
+<td>CHECK-DATASETS</td>
+<td>Did bad datasets cause the losses?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Some tests were blocked, but no. A checklist now catches the traps.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>CHECK-READOUT</td>
+<td>Would a bigger model or smarter readout have changed any result?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No past result turned into a pass.</td>
+</tr>
+<tr>
+<td>31</td>
+<td>W3-PIGEON</td>
+<td>Can it spot sleep in pigeons scanned in an MRI?</td>
+<td><span class="v v-BLOCKED">BLOCKED</span></td>
+<td>Couldn't run fairly. Too few awake moments in the data.</td>
+</tr>
+<tr>
+<td>32</td>
+<td>W3-MOUSE-LABS</td>
+<td>Does it help score mouse sleep in a lab it hasn't seen?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>No. An apparent big win came from the baseline breaking in one lab.</td>
+</tr>
+<tr>
+<td>33</td>
+<td>W3-DROWSY</td>
+<td>Does it predict lane drifting in drowsy drivers?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. The simulator's steering pushes explained almost everything.</td>
+</tr>
+<tr>
+<td>34</td>
+<td>W4-LABEL</td>
+<td>Does it help most when only a few people are labelled?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. It helped less, not more.</td>
+</tr>
+<tr>
+<td>35</td>
+<td>W4-UBMZ</td>
+<td>Does a simple normalisation trick make it better at sleep staging?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Held in one new lab, not the other.</td>
+</tr>
+<tr>
+<td>36</td>
+<td>W3-CROSSLAB</td>
+<td>Does it help score human sleep in a lab it hasn't seen?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. A well-tuned simple model did slightly better.</td>
+</tr>
+<tr>
+<td>37</td>
+<td>W4-EDGES</td>
+<td>Does it help more with older adults' sleep (and babies')?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>A small gain, the same at every age. Baby data wasn't available.</td>
+</tr>
+<tr>
+<td>38</td>
+<td>W4-ONSET</td>
+<td>Does it spot the drift into light sleep earlier?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Yes in one lab, about 40 seconds earlier. Not clearly in the other.</td>
+</tr>
+<tr>
+<td>39</td>
+<td>W5-META</td>
+<td>Across five sleep labs, does it add anything to a strong simple model?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Not reliably. Tuning the simple model helped more.</td>
+</tr>
+<tr>
+<td>40</td>
+<td>W5-EVENTS</td>
+<td>Can it find brief sleep events like micro-arousals?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. It saw the same information simple measures already have.</td>
+</tr>
+<tr>
+<td>41</td>
+<td>P-B-FMRI</td>
+<td>From 20 seconds of brain scan (fMRI), can it tell which task a person is doing?</td>
+<td><span class="v v-STRONG">STRONG</span></td>
+<td>Passed its bar, but a stricter follow-up found the gain gone and timing alone did better. It doesn't survive.</td>
+</tr>
+<tr>
+<td>42</td>
+<td>W5-POOLHEAD</td>
+<td>Does a trained, lab-blind readout help it score sleep in a new lab?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. And it never actually became lab-blind.</td>
+</tr>
+<tr>
+<td>43</td>
+<td>W5-SINGLECH</td>
+<td>With only one EEG channel, as on a sleep headband, does it help more?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. It helped less, and tied on a real headband.</td>
+</tr>
+<tr>
+<td>44</td>
+<td>P-C-SETUP</td>
+<td>Can it tell which EEG equipment recorded a dataset it hasn't seen?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. It only recognised datasets it had already seen.</td>
+</tr>
+<tr>
+<td>45</td>
+<td>W5-FINETUNE</td>
+<td>If we fine-tune it a little, does it help score sleep in a new lab?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>It got better on its own, but added nothing reliable.</td>
+</tr>
+<tr>
+<td>46</td>
+<td>W6-SIMSEARCH</td>
+<td>With no training, can it find other people in the same brain state?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Twice out of four, short of the bar. Led to the confirmation test below.</td>
+</tr>
+<tr>
+<td>47</td>
+<td>W6-STARVED</td>
+<td>With only a few labelled people, does it help score sleep?</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Only in one lab it had helped in before. Not in two new labs.</td>
+</tr>
+<tr>
+<td>48</td>
+<td>P-A-MEG</td>
+<td>Does it add anything to standard measures on MEG brain recordings?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No, even on data it had seen during its own training.</td>
+</tr>
+<tr>
+<td>49</td>
+<td>S2-RETRIEVAL</td>
+<td>Same no-training search, re-checked in three new labs</td>
+<td><span class="v v-STRONG">STRONG</span></td>
+<td>Passed. Later tests showed the edge was mostly telling wake and eye state apart.</td>
+</tr>
+<tr>
+<td>50</td>
+<td>W6-SPEECH</td>
+<td>Can it match brain recordings to the speech a person was hearing?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Only on a dataset it had seen in training. At chance on new data.</td>
+</tr>
+<tr>
+<td>51</td>
+<td>W6-BCI</td>
+<td>Can it set up a brain-computer interface for a new person from just a few tries?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No better than the standard method.</td>
+</tr>
+<tr>
+<td>52</td>
+<td>W5-ONSET-FU</td>
+<td>Re-check: does it spot the drift into light sleep earlier, in a third lab?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. The earlier gain was specific to one lab.</td>
+</tr>
+<tr>
+<td>53</td>
+<td>A1-AUDIT</td>
+<td>Audit, not a test: which datasets had the AI already seen in training?</td>
+<td><span class="v v-AUDIT">AUDIT</span></td>
+<td>The two strong results' data was unseen. One sleep lab used often, and both speech datasets, were seen.</td>
+</tr>
+<tr>
+<td>54</td>
+<td>W6-MUSIC</td>
+<td>Can it tell which song a person is hearing from 8 seconds of EEG?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Every method was at chance.</td>
+</tr>
+<tr>
+<td>55</td>
+<td>S3-RETRIEVAL-HARD</td>
+<td>The no-training search against the toughest simple baseline</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Outside wake and eye state, simple measures matched it.</td>
+</tr>
+<tr>
+<td>56</td>
+<td>S4-AUTOLABEL</td>
+<td>Can it label sleep in a new lab by finding similar moments in old labs?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. A trained simple classifier did as well or better.</td>
+</tr>
+<tr>
+<td>57</td>
+<td>W6-ROBUST</td>
+<td>Does it cope better when recordings are noisy or damaged?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. It was more fragile to some kinds of noise.</td>
+</tr>
+<tr>
+<td>58</td>
+<td>X1-EEG2FMRI</td>
+<td>Can its reading of EEG help predict the fMRI scan taken at the same time?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Partly, but in one dataset heartbeat and scanner noise explained most of the gain.</td>
+</tr>
+<tr>
+<td>59</td>
+<td>W6-THINGS</td>
+<td>Which of 200 new objects was a person looking at?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. A standard decoder did better.</td>
+</tr>
+<tr>
+<td>60</td>
+<td>F3-STORY</td>
+<td>Can it find the same moment of a story in another person's brain scan?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>No. Its apparent win came from a resampling side effect it read as a clock. With that fixed, simple measures did better.</td>
+</tr>
+<tr>
+<td>61</td>
+<td>S5-GETZMANN</td>
+<td>Eyes open or closed, across 300 people it had never seen?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>It looked good, but simple per-file recording properties did just as well.</td>
+</tr>
+<tr>
+<td>62</td>
+<td>F2-CIFTI</td>
+<td>The fMRI task test, repeated in three other labs</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Looked like a replication, but a follow-up showed the AI was recognising scan sessions, not tasks.</td>
+</tr>
+<tr>
+<td>63</td>
+<td>F4-MOVIE</td>
+<td>Can it find the same moment of a movie in another person's brain scan?</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>No. It scored perfectly even on pure noise, because it read a resampling side effect as a clock. With that fixed, simple measures did better.</td>
+</tr>
+<tr>
+<td>64</td>
+<td>S5b-GETZMANN-DC</td>
+<td>Eyes open or closed across 300 new people, with the recording offset removed</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>A small edge, under the bar.</td>
+</tr>
+<tr>
+<td>65</td>
+<td>S6-WITHINFILE</td>
+<td>Eyes open or closed when both are in the same recording</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Passed its rule, but a follow-up showed the scoring method favoured it. A small honest edge remains.</td>
+</tr>
+<tr>
+<td>66</td>
+<td>S6r-NONLINEAR</td>
+<td>Was that eye-state win just a bigger model keeping more noise?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>Partly yes. The scoring method favours big models, so it can't settle the question.</td>
+</tr>
+<tr>
+<td>67</td>
+<td>S7-REPLICATE</td>
+<td>The eye-state test, rerun unchanged in three new labs</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>Its small edge over simple measures held in every lab. Whether it's brain signal or noise is still open.</td>
+</tr>
+<tr>
+<td>68</td>
+<td>S6m-TWINMATCH</td>
+<td>Eyes open or closed, comparing only moments with similar blinks and muscle noise</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Couldn't be done fairly. Eye state and blinks were almost the same thing.</td>
+</tr>
+<tr>
+<td>69</td>
+<td>S9-CARTOON</td>
+<td>Resting vs watching a cartoon, with eyes open, in the same recording</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>A small edge, the first on a state blinks don't give away. One dataset, and the cartoon always came last.</td>
+</tr>
+<tr>
+<td>70</td>
+<td>S12-DRIFT</td>
+<td>How much can slow drift over a session explain? (a calibration)</td>
+<td><span class="v v-STRONG">STRONG</span></td>
+<td>About a quarter of the cartoon result. A measuring stick, not a discovery.</td>
+</tr>
+<tr>
+<td>71</td>
+<td>S11-PSICONNECT</td>
+<td>Eyes closed: resting vs guided meditation vs music, in the same recording</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>No. The states always came in the same order, so drift could explain it.</td>
+</tr>
+<tr>
+<td>72</td>
+<td>F2b-RUNCONFOUND</td>
+<td>Was the fMRI task result really about scan sessions? (a deliberate attack on it)</td>
+<td><span class="v v-KILLED">KILLED</span></td>
+<td>Yes. With sessions made equal, the AI added nothing beyond simple measures.</td>
+</tr>
+<tr>
+<td>73</td>
+<td>S14-DUORHYTHM</td>
+<td>Second lab, with conditions shuffled so time can't give the answer</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Simple measures did slightly better.</td>
+</tr>
+<tr>
+<td>74</td>
+<td>S15-DRIFTSIG</td>
+<td>Does the AI keep a sense of how far into a session each moment is?</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>A little, more than simple measures, but under the bar and mostly from one lab. A warning for other users, not a finding about the brain.</td>
+</tr>
+<tr>
+<td>75</td>
+<td>S13-MUSICSPEECH</td>
+<td>Music vs speech clips in random order, in the same recording</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. Everything scored at chance once time couldn't give the answer.</td>
+</tr>
+<tr>
+<td>76</td>
+<td>S10-WITHINFILE2</td>
+<td>Memory task vs control, and rest vs cartoon, in the same recording</td>
+<td><span class="v v-BLOCKED">BLOCKED</span></td>
+<td>Couldn't run fairly. Blinks and muscle noise already gave the answer away.</td>
+</tr>
+<tr>
+<td>77</td>
+<td>S16-N170</td>
+<td>Faces vs cars on single trials, 150 people at three sites</td>
+<td><span class="v v-VOID">VOID</span></td>
+<td>Couldn't be scored. The matching method couldn't see the signal at all, so the test was void.</td>
+</tr>
+<tr>
+<td>78</td>
+<td>S17-N2PC</td>
+<td>Which side of the screen was the target on, across 290 people?</td>
+<td><span class="v v-BLOCKED">BLOCKED</span></td>
+<td>Couldn't run fairly. Eye movements alone gave the answer away.</td>
+</tr>
+<tr>
+<td>79</td>
+<td>F1-STRONGBASE</td>
+<td>The brain-scan task test again, against stronger simple measures and a timing check</td>
+<td><span class="v v-DOWNGRADED">DOWNGRADED</span></td>
+<td>The task gain was gone and timing alone did better. One small contrast survived, but it depends on how the scans were resampled.</td>
+</tr>
+<tr>
+<td>80</td>
+<td>S18-N170PROBE</td>
+<td>Faces vs cars again, with a simple classifier planned in advance</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. The plain brain waveform did about 5 points better at every site, as predicted.</td>
+</tr>
+<tr>
+<td>81</td>
+<td>S19-SFARI-AV</td>
+<td>Sounds vs pictures, the first test to pass every fairness check</td>
+<td><span class="v v-WEAK">WEAK</span></td>
+<td>A tiny edge on one measure, far under the bar. The plain waveform did better on the other.</td>
+</tr>
+<tr>
+<td>82</td>
+<td>S21-N400</td>
+<td>Related vs unrelated words, 281 people at three sites</td>
+<td><span class="v v-NULL">NULL</span></td>
+<td>No. The plain waveform did better on both measures at every site.</td>
+</tr>
+<tr>
+<td>83</td>
+<td>GATE-SCR</td>
+<td>Check, not a test: could eye movements give away the answer in three planned tests?</td>
+<td><span class="v v-AUDIT">AUDIT</span></td>
+<td>No for all three, so they were cleared to run.</td>
+</tr>
+</tbody>
+</table></div></details>
+<p>Strong means it cleared the bar set in advance. Audit marks the two rows that checked something other than an idea, the AI's training data and an eye-movement screen. Weak means a small effect that didn't clear the bar. Null means no effect beyond the comparisons. Killed means a simpler explanation accounted for it. Downgraded means it cleared its own bar, but another AI's attack found it depends on a detail it shouldn't. Blocked means the test couldn't be run fairly. Void means no method, including the simple measurements, could see the signal with the planned scoring, so the test couldn't be scored.</p>
+<h2>Where to find everything</h2>
+<ul>
+<li>The code is at <a href="https://github.com/claireszewczyk/research-repo-open">github.com/claireszewczyk/research-repo-open</a>.</li>
+<li>Meta's model is at <a href="https://github.com/facebookresearch/universal-brain">github.com/facebookresearch/universal-brain</a>.</li>
+<li><a href="/files/ubm-test-registry.csv">Download the full results table (CSV)</a></li>
+</ul>
+<p>This was non-commercial research using public, anonymised data. None of it is medical advice or a medical claim, and nothing here supports any real-world earthquake warning or driver monitoring use. The brain model belongs to Meta and is used under its non-commercial licence. An AI coding assistant wrote and ran the analysis under my direction.</p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>
