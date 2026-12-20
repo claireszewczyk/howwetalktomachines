@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310">
+<style>
+@media(prefers-reduced-motion:no-preference){
+.trace{stroke-dasharray:560;animation:draw 1.65s ease-out both}
+@keyframes draw{from{stroke-dashoffset:560}}
+}
+</style>
+<defs>
+<pattern id="graph" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c5dbf4" stroke-width="2"/></pattern>
+<pattern id="rings" width="30" height="34" patternUnits="userSpaceOnUse"><circle cx="20" cy="16" r="6" fill="#0a1f66"/><path d="M4 16H20" stroke="#839cf8" stroke-width="6" stroke-linecap="round"/></pattern>
+</defs>
+<g stroke="#081b55" stroke-width="4" stroke-linejoin="round">
+<rect x="96" y="48" width="288" height="222" rx="16" fill="#ff7628" transform="rotate(8 240 155)"/>
+<g transform="rotate(-8 240 155)">
+<rect x="93" y="48" width="294" height="222" rx="14" fill="#31d9c8"/>
+<rect x="90" y="37" width="294" height="222" rx="14" fill="#fff"/>
+<path fill="url(#graph)" stroke="none" d="M123 47H377V251H123Z"/>
+<path fill="url(#rings)" stroke="none" d="M90 45H120V235H90Z"/>
+<path d="M152 75h94m-94 17h58" stroke-linecap="round" stroke-width="8"/>
+<path class="trace" fill="none" stroke="#0b65c2" stroke-width="6" stroke-linecap="round" d="M145 179h28l12-22 14 39 12-25 13 9h18l13-41 13 81 15-112 16 86 14-33 10 18h28"/>
+<circle cx="351" cy="179" r="8" fill="#ff7628"/>
+</g>
+<g transform="rotate(34 376 193)">
+<rect x="361" y="96" width="30" height="150" rx="7" fill="#ff853f"/>
+<path d="M361 238h30l-15 39Z" fill="#fff4cf"/><path d="M376 271v-13m0-21V131"/><path fill="#49dfd0" d="M361 114h30v14h-30z"/>
+</g></g>
+<path fill="#42e4d4" d="M50 49Q51 78 78 79Q52 80 50 108Q48 81 22 79Q48 77 50 49M421 50Q423 68 440 70Q422 72 421 90Q419 72 402 70Q420 68 421 50"/>
+<path stroke="#ff853f" stroke-width="6" stroke-linecap="round" d="M48 220v30m-15-15h30m365-114 15-15m-8 31 23-3"/>
+</svg>

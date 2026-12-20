@@ -65,13 +65,13 @@ for p in posts:
         "mainEntityOfPage": SITE_URL + p["url"],
     })
     body = f"""
-<div class="wrap crumb"><a href="/notes/">← Lab Notes</a></div>
-<section class="hero compact"><div class="narrow">
+<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
+<section class="post-head"><div class="narrow">
 <span class="eyebrow">Lab Notes · {nice(p['date'])}</span>
 <h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">{html.escape(p['title'])}</h1>
 <div class="byline"><span class="pill">{AUTHOR}</span><span class="pill">{p['minutes']} min read</span><span class="pill">{html.escape(p['tag'])}</span></div>
 </div></section>
-<article class="narrow prose" style="padding-bottom:90px">{p['body']}
+<article class="narrow prose entry" style="padding-bottom:90px">{p['body']}
 <p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
 """
     page(ROOT, p["url"], f"{html.escape(p['title'])} | How We Talk to Machines", html.escape(p["summary"]), body, "/notes/",
@@ -81,16 +81,18 @@ for p in posts:
 LATEST = '<span class="tag new">Latest</span>'
 rows = "".join(
     f'<li><a class="row" href="{p["url"]}"><span class="when">{p["date"].strftime("%b %-d, %Y")}<br>{html.escape(p["tag"])}</span>'
-    f'<span><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["summary"])}</p></span>'
-    f'<span>{LATEST if i == 0 else ""}</span></a></li>'
+    f'<span><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["summary"])}</p><strong>Read the post →</strong></span>'
+    f'<span>{LATEST if i == 0 else ""} {p["minutes"]} min read</span></a></li>'
     for i, p in enumerate(posts))
 index = f"""
-<section class="hero compact"><div class="wrap">
-<span class="eyebrow">Lab Notes</span>
-<h1>Work in progress, <em>written down.</em></h1>
-<p class="intro">Shorter posts between research notes. Tests as they run, ideas that got killed and how the work gets done. <a href="/feed.xml">Follow by RSS</a>.</p>
+<section class="cover journal"><div class="wrap split">
+<div><span class="eyebrow">Claire Szewczyk</span>
+<h1>Lab <em>Notes.</em></h1>
+<p>Short posts between research notes. Tests as they run, ideas that got killed and how the work gets done.</p>
+<a class="story-link" href="/feed.xml">Follow by RSS ↗</a></div>
+<img src="/assets/notebook.svg" alt="" width="480" height="310">
 </div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><ul class="rows">{rows}</ul></div></section>
+<section class="section archive"><div class="wrap"><ul class="rows">{rows}</ul></div></section>
 """
 page(ROOT, "/notes/", "Lab Notes | How We Talk to Machines",
      "Shorter posts from How We Talk to Machines, written while the work is happening.", index, "/notes/")
@@ -100,7 +102,7 @@ home_path = os.path.join(ROOT, "index.html")
 home = open(home_path, encoding="utf-8").read()
 if posts:
     p = posts[0]
-    card = (f'<a class="card" href="{p["url"]}"><div class="num"><span>Lab Notes · {p["date"].strftime("%b %-d")}</span>'
+    card = (f'<a class="card" href="{p["url"]}"><div class="mini paper"><img src="/assets/notebook.svg" alt=""></div><div class="num"><span>Lab Notes · {p["date"].strftime("%b %-d")}</span>'
             f'<span class="tag">Post</span></div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["summary"])}</p>'
             f'<span class="go">Read the post →</span></a>')
     home = re.sub(r"<!--LATEST-NOTE-->.*?<!--/LATEST-NOTE-->", f"<!--LATEST-NOTE-->{card}<!--/LATEST-NOTE-->", home, flags=re.S)
