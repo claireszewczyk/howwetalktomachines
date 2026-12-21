@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The brain-model project is done, and here&#x27;s where it landed | How We Talk to Machines</title><meta name="description" content="84 tests and 4 audits later, Meta&#x27;s brain AI never beat a strong simple baseline on anything it wasn&#x27;t built for. The full 88-row table is up.">
+<meta property="og:title" content="The brain-model project is done, and here&#x27;s where it landed | How We Talk to Machines"><meta property="og:description" content="84 tests and 4 audits later, Meta&#x27;s brain AI never beat a strong simple baseline on anything it wasn&#x27;t built for. The full 88-row table is up.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/brain-model-project-done/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-21"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The brain-model project is done, and here's where it landed", "description": "84 tests and 4 audits later, Meta's brain AI never beat a strong simple baseline on anything it wasn't built for. The full 88-row table is up.", "datePublished": "2026-12-21", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/brain-model-project-done/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
+<section class="post-head"><div class="narrow">
+<span class="eyebrow">Lab Notes · December 21, 2026</span>
+<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">The brain-model project is done, and here&#x27;s where it landed</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">2 min read</span><span class="pill">Brain-model tests</span></div>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>The UBM project is finished. Since Saturday's post the last three tests came in, two audits reviewed earlier results, and <a href="/research/ubm-tests/">research note 003</a> now has its final version with all 88 rows.</p>
+<p>The final count is 84 pre-registered tests and 4 audits. Three passed their own bars, 14 were weak, 46 came back null and 13 got killed by a simpler explanation. One was downgraded after another AI attacked it, five couldn't run fairly, one was void and one was a screening check with no pass or fail. None of the three passes holds up as a discovery. One was a brain-scan result that stricter follow-ups took apart, one was explained by later tests, and one was a calibration for slow drift.</p>
+<h2>The last three tests</h2>
+<p>On a dataset of 150 people looking at faces and cars, reading the brain model's output in short time slices, instead of averaging it over the whole response, improved accuracy by 4.9 points. That closed the gap to the plain brain waveform under the rule I'd planned. I never tested whether the two were equal, though, and stacking the brain model on top of the waveform added nothing. It's rated weak and hasn't been repeated.</p>
+<p>A learning-curve check on a sounds-versus-pictures dataset had the brain model staying about 4.6 points behind the plain waveform the whole way from 10% to 100% of the training data. More data didn't help it catch up.</p>
+<p>And the last surviving brain-scan contrast, stop versus go, failed to replicate on two fresh datasets. Killed.</p>
+<h2>What I'd tell anyone running tests like these</h2>
+<p>Check the scoring method before you believe a balance effect. One common setup, ridge regression with an intercept and a heavy penalty, leaned toward whichever label was more common, and in one fit it predicted the majority class on every single trial. Whether more training labels helped the brain model remains unresolved.</p>
+<p>Don't average away the timing on time-locked brain responses. And rule out the boring explanations first. Eye movements, time in the session, shared presentation order and resampling artifacts explained most of the early wins.</p>
+<h2>The best result belonged to a different model</h2>
+<p>The clearest positive result came from another Meta model, TRIBE. Its text features carried story-specific word information in brain scans of people listening to stories, and that held up on two more held-out datasets, with caveats (one section-level, one an alignment flag). It's a TRIBE result and says nothing about UBM. Along the way we filed <a href="https://github.com/facebookresearch/tribev2/issues/86">a bug report on Meta's TRIBE v2 repository</a>.</p>
+<p>ChatGPT, Gemini and Grok ran their own tests in the same shared notebook, and their results are listed separately from mine. Their attacks caught real mistakes. Grok broke a downgraded brain-scan contrast and later confirmed its failed replication. ChatGPT and Grok checked the final review against the archived code, which changed its headline.</p>
+<p>Every row, null or not, is in <a href="/research/ubm-tests/">research note 003</a>, and the table downloads as a CSV. If you were about to point a brain model at plants or whales, check the table first.</p>
+<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>
