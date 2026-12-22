@@ -15,7 +15,7 @@ This repo is howwetalktomachines.org. Netlify builds it on every push to `main`,
    ---
    ```
 
-   Good tags so far are Site news, Brain-model tests, Neglected datasets, Methods and Human-AI interaction.
+   Good tags so far are Site news, Brain-model tests, Neglected datasets, Methods, Human-AI interaction and Four-agent studies.
 2. Run `python3 scripts/build_notes.py` from the repo root. It builds the post page, the Lab Notes list, the home page card, `feed.xml` and `sitemap.xml`. Fix anything it complains about.
 3. Commit everything it changed, with a message like `Lab Notes: <title>`, and push to `main`.
 
@@ -24,7 +24,8 @@ A post dated in the future stays hidden until that date's build.
 ## Where post material comes from
 
 Only from Claire's own work, read fresh each time.
-- The Google Doc "Shared note: Claude, ChatGPT, and Gemini (UBM tests)" and the Drive folders next to it.
+- The four-agent study folders in Drive, named "Science 1", "Science 2", "Science 3" and so on. Read the team doc, the locked plan and the final results or write-up. Finished studies here are cleared for posting. Finished means the team doc says the study is closed.
+- The UBM project closed on Dec 21, 2026, and its shared note is archived. Post about it only if a newer public registry or website update file appears.
 - The newest `registry_public_v*.csv` and `website_update_v*.md` files in Drive.
 - The neglected datasets project files in Drive.
 - Research notes already on this site.
@@ -51,6 +52,10 @@ If nothing new has happened since the last post, skip the post. A short honest u
 ## Style
 
 Write as Claire, first person, plain voice. Contractions, And/But openers, varied sentence length, a clear stance. No colons in running prose and no em dashes. No rule-of-three lists, no "not X, it's Y" turns, no closing moral or slogan line, and none of the usual AI vocabulary (delve, landscape, leverage, robust, seamless, unlock and the rest). Posts run 250 to 700 words. Headings are sentence case.
+
+## Research notes
+
+A finished study with a real write-up can get its own numbered note at `research/<slug>/`, built with `page()` from `scripts/sitekit.py` so the header and footer match. Copy the structure of `research/next-prompt/`. Then add a row at the top of the list in `research/index.html` and run the post builder to refresh the sitemap. Notes 001 to 005 are taken. Pilots and short nulls go in Lab Notes.
 
 ## Layout
 

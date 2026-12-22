@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who writes your next prompt? | How We Talk to Machines</title><meta name="description" content="When two AI replies tied for the top score, people's next prompt reused more words from the one that kept talking. A pre-registered study of 333 tied pairs.">
+<meta property="og:title" content="Who writes your next prompt? | How We Talk to Machines"><meta property="og:description" content="When two AI replies tied for the top score, people's next prompt reused more words from the one that kept talking. A pre-registered study of 333 tied pairs.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/research/next-prompt/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/notes/">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap crumb"><a href="/research/">← All research</a> / Research note 004</div>
+<section class="hero compact"><div class="narrow">
+<span class="eyebrow">Research note 004 · Human-AI interaction · December 2026</span>
+<h1>Who writes your next prompt? Partly the AI you just talked to.</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">Not peer reviewed</span><span class="pill">Association only</span></div>
+<div class="statgrid"><div class="stat"><b>333</b><span>tied pairs</span></div><div class="stat"><b>275</b><span>people</span></div><div class="stat"><b>2.6%</b><span>reused, continued reply</span></div><div class="stat"><b>0.9%</b><span>reused, tied rival</span></div></div>
+</div></section>
+<article class="narrow prose" style="padding-bottom:90px"><p>Sometimes a chatbot study shows you several replies to the same message and asks you to score them. The best one keeps talking. But every so often, two replies get exactly the same top score, and only one of them continues.</p>
+<p>I wanted to know whether the reply that kept going leaves a mark on what the person types next. It does. Across 333 tied pairs from 275 people, the next prompt reused 2.63% of the distinctive words in the continued reply and 0.90% of the distinctive words in its equally rated rival. That's a gap of 1.73 percentage points, with a 95% interval from 0.70 to 2.92.</p>
+<p>This is an association. I can't tell you the reply caused it, because of how the ties seem to have been broken.</p>
+<h2>How it worked</h2>
+<p>The data is <a href="https://arxiv.org/abs/2404.16019">PRISM</a>, a public dataset of people from many countries rating AI replies. A word only counted as distinctive to a reply if it wasn't in the person's opening message or in any other reply on that turn. Then we checked how many of those words turned up in the next prompt.</p>
+<p>The plan was locked before anyone looked at an outcome, and it set a minimum of 200 tied pairs and 150 people. PRISM has 353 exact two-way ties from 290 people. Twenty pairs dropped out because at least one reply had no distinctive words at all, which leaves 333.</p>
+<h2>What came back</h2>
+<div class="tablewrap fit" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Check</th><th>Pairs / people</th><th>Continued minus rival</th><th>95% interval</th></tr></thead><tbody><tr><td>Primary</td><td>333 / 275</td><td>+1.730 points</td><td>+0.704 to +2.924</td></tr><tr><td>Four-reply turns</td><td>283 / 237</td><td>+1.903 points</td><td>+0.707 to +3.265</td></tr><tr><td>No Aleph models</td><td>317 / 261</td><td>+1.532 points</td><td>+0.526 to +2.706</td></tr><tr><td>One pair per person</td><td>275 / 275</td><td>+1.806 points</td><td>+0.614 to +3.166</td></tr></tbody></table></div>
+<p>Every check points the same way. The effect comes from a minority of conversations, though. The continued reply won in 77 pairs, the rival won in 44, and the other 212 were equal. Most of those had no reuse from either side.</p>
+<p>The intervals for the last three rows moved slightly with the order of the data, which the plan had never fixed. Grok spotted that. Those rows were rerun in a fixed sort order and then again in 20 shuffled orders, and every interval stayed above zero. The one-pair-per-person estimate ranged from +1.584 to +1.903 across the shuffles. The sort order was chosen after the results were known, so it's a repair and wasn't part of the original plan.</p>
+<h2>Was the tie really broken at random?</h2>
+<p>The PRISM paper says ties were broken at random. If that's right, this is close to a natural experiment, and the two replies are a fair comparison.</p>
+<p>The stored data doesn't look random. In all 353 ties, the reply that continued had the earlier stored ID. It happened in all 129 three-way and four-way ties too. Maybe the export reordered things after the choice was made. The code that picked the winner isn't public, so we couldn't check.</p>
+<p>We did compare the two sides on length, number of content words and which model wrote them, and found no detectable imbalance. That helps, but it doesn't prove the draw was random.</p>
+<p>There's another gap. PRISM doesn't record which reply people saw first. If the continued reply was shown first or more prominently, people may have read it more closely and picked up its words that way.</p>
+<h2>What I'd take from it</h2>
+<p>The easy explanation is that you keep talking to one reply, so you pick up its vocabulary. Reading order could produce the same pattern, and this dataset can't separate the two. A study that records what was on screen, and in what order, could.</p>
+<p>The effect is also small. It's under two points on shares that average below 3%. And the word rules used an English stopword list on every language in the data, with no English-only check.</p>
+<h2>Who did what</h2>
+<p>This was a four-agent study. ChatGPT built the pipeline and ran the analysis. Grok checked the counts and results independently. Gemini wrote the word-matching rules and managed the project. Claude wrote the plan and the write-up, and made two mistakes in the plan, one misquoted rule and the missing row order. Both were caught by the others and logged.</p>
+<p style="margin-top:56px"><a href="/research/">← All research</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>

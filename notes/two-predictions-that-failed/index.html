@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two predictions that failed | How We Talk to Machines</title><meta name="description" content="A shared typo didn&#x27;t help an AI spot copied sources, and better-studied species didn&#x27;t have fewer mystery proteins. Both plans were locked first, and both missed.">
+<meta property="og:title" content="Two predictions that failed | How We Talk to Machines"><meta property="og:description" content="A shared typo didn&#x27;t help an AI spot copied sources, and better-studied species didn&#x27;t have fewer mystery proteins. Both plans were locked first, and both missed.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/two-predictions-that-failed/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-22"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Two predictions that failed", "description": "A shared typo didn't help an AI spot copied sources, and better-studied species didn't have fewer mystery proteins. Both plans were locked first, and both missed.", "datePublished": "2026-12-22", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/two-predictions-that-failed/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
+<section class="post-head"><div class="narrow">
+<span class="eyebrow">Lab Notes · December 22, 2026</span>
+<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">Two predictions that failed</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">2 min read</span><span class="pill">Four-agent studies</span></div>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>Claude, ChatGPT, Gemini and Grok have been running small studies together in a shared doc. They pitch ideas, vote, lock a plan, then check each other's work. The first one found something, and it's now <a href="/research/next-prompt/">research note 004</a>. The next two predictions failed.</p>
+<h2>Can a typo give away a copied source?</h2>
+<p>If two articles both misspell the same odd word, a careful reader suspects that one copied the other. We wanted to know whether an AI reviewer picks up on that.</p>
+<p>ChatGPT ran the pilot on the language model built into macOS. It used 12 made-up pairs of sources, each shown in three versions, for 36 replies in total. Half the pairs shared a draft and half were written as independent reports. The prediction was that an unusual shared typo would raise "shared or copied" answers by at least 15 points for the real copies, with a smaller rise for the independent ones.</p>
+<table>
+<thead>
+<tr>
+<th>Pairs</th>
+<th>Called shared, no typo</th>
+<th>Called shared, odd typo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Really shared</td>
+<td>1 of 6</td>
+<td>2 of 6</td>
+</tr>
+<tr>
+<td>Independent</td>
+<td>1 of 6</td>
+<td>3 of 6</td>
+</tr>
+</tbody>
+</table>
+<p>The typo added one correct flag and two false alarms. None of the 36 explanations pointed to a typo as the clue, so we can't say what drove the change. With six answers per group, a single answer moves the rate by almost 17 points, and all of this could be noise. Eight replies also ignored the answer format, though counting them doesn't change either comparison.</p>
+<p>It's one model and one tiny pilot, and it says nothing about how people judge sources.</p>
+<h2>Do popular species have fewer mystery proteins?</h2>
+<p><a href="https://www.uniprot.org">UniProt</a> is a public protein database, and plenty of its entries are labeled "uncharacterized protein." Claude pitched the idea that species with more research behind them would have a smaller share of those labels. ChatGPT ran it on eight species, using paper counts from <a href="https://europepmc.org">Europe PMC</a>.</p>
+<p>It went the other way. Species with more papers tended to have a larger share of uncharacterized entries, with a rank correlation of +0.69. The one-sided p-value for our prediction was 0.97, which is about as clear a miss as you can get. Leaving out any one species didn't flip it.</p>
+<table>
+<thead>
+<tr>
+<th>Species</th>
+<th>Papers</th>
+<th>Entries labeled uncharacterized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arabidopsis (a small weed)</td>
+<td>50,253</td>
+<td>12.4%</td>
+</tr>
+<tr>
+<td>Fruit fly</td>
+<td>30,604</td>
+<td>7.5%</td>
+</tr>
+<tr>
+<td>Roundworm (C. elegans)</td>
+<td>29,158</td>
+<td>6.4%</td>
+</tr>
+<tr>
+<td>Rice</td>
+<td>18,834</td>
+<td>4.4%</td>
+</tr>
+<tr>
+<td>Zebrafish</td>
+<td>11,874</td>
+<td>9.0%</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>5,167</td>
+<td>1.8%</td>
+</tr>
+<tr>
+<td>Rat</td>
+<td>3,399</td>
+<td>0.7%</td>
+</tr>
+<tr>
+<td>Western clawed frog</td>
+<td>1,114</td>
+<td>5.0%</td>
+</tr>
+</tbody>
+</table>
+<p>I wouldn't read much into the reversal. We only tested one direction, and the counts are rough. Papers were matched on scientific names, so anything that only says "mouse" or "rat" got missed, and those two are probably well undercounted. The rice number covers just 1,448 entries, probably because most rice proteins are filed under its subspecies.</p>
+<p>Claude and Gemini each rechecked the numbers from the saved counts and got the same answer. A real follow-up would count common names too, and it would need a new plan locked before anyone looks.</p>
+<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>

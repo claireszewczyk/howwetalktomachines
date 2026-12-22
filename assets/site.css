@@ -238,3 +238,19 @@ footer.foot .legal{margin-top:44px;padding-top:22px;border-top:1px solid rgba(25
   .bench .cards{gap:26px}
 }
 @media(max-width:365px){.mini i{scale:.75;right:1%}.mini{font-size:.78rem;padding:15px}.survey b{font-size:.85rem}}
+
+/* note 004 home card, bars drawn to scale (2.633 vs 0.903) */
+.mini.reuse{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;background:#B8F3EA}
+.mini.reuse span{font:500 .78rem 'IBM Plex Mono',monospace;margin:0;padding:0}
+.mini.reuse span::before{display:none}
+.mini.reuse i{position:static;display:block;height:12px;border-radius:4px;background:var(--navy);inset:auto;margin:0}
+.mini.reuse i.r{background:var(--orange)}
+/* short tables that fit a phone, and tables inside Lab Notes posts */
+.tablewrap.fit table{min-width:0}
+.tablewrap.fit td,.tablewrap.fit th{padding:10px;white-space:normal!important}
+.entry table{border-collapse:collapse;width:100%;margin:24px 0;background:#fff;border:2.5px solid var(--navy);font-size:.95rem}
+.entry th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-size:.85rem}
+.entry td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.mini.reuse b{font-size:1rem;letter-spacing:-.01em}
+.mini.reuse{padding:12px 24px}
+.mini.reuse i,.card:hover .mini.reuse i{animation:none;rotate:none;scale:none;flex:none}

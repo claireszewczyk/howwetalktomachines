@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eleven ideas, no discoveries | How We Talk to Machines</title><meta name="description" content="Eleven pre-registered studies on overlooked public data, from bird strikes to blackouts to scam calls. None produced a confirmed finding.">
+<meta property="og:title" content="Eleven ideas, no discoveries | How We Talk to Machines"><meta property="og:description" content="Eleven pre-registered studies on overlooked public data, from bird strikes to blackouts to scam calls. None produced a confirmed finding.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/research/neglected-datasets/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/notes/">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap crumb"><a href="/research/">← All research</a> / Research note 005</div>
+<section class="hero compact"><div class="narrow">
+<span class="eyebrow">Research note 005 · Neglected datasets · December 2026</span>
+<h1>I went looking for discoveries in data nobody reads. Eleven ideas, no discoveries.</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">Not peer reviewed</span><span class="pill">Three rounds</span></div>
+<div class="statgrid"><div class="stat"><b>11</b><span>studies planned</span></div><div class="stat"><b>7</b><span>null</span></div><div class="stat"><b>1</b><span>killed by audit</span></div><div class="stat"><b>3</b><span>stopped, data too coarse</span></div></div>
+</div></section>
+<article class="narrow prose" style="padding-bottom:90px"><p>Governments publish enormous amounts of data that hardly anyone opens. Every bird an airplane has reported hitting since 1990 is in there. So is every county power outage in fifteen-minute steps. I wanted to see whether one person with a laptop and an AI could find something useful in it.</p>
+<p>After three rounds, the answer is no confirmed findings. Eight studies ran and none held up. Three more stopped before testing, because a check showed the data couldn't answer the question.</p>
+<p>Every plan was written down before its test ran, and each study that ran kept a block of later years aside to check the first result against.</p>
+<h2>The calendar almost fooled me twice</h2>
+<p>Birds steer partly by Earth's magnetic field, so I asked whether geomagnetic storms lead to more bird strikes. I asked the same about wildfire smoke over 100 airports. Here's how both looked before and after comparing days within the same season.</p>
+<div class="tablewrap fit" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Comparison</th><th>Years</th><th>Raw ratio</th><th>Season held fixed</th></tr></thead><tbody><tr><td>Storm nights</td><td>1990–2007</td><td>0.90</td><td>0.98</td></tr><tr><td>Storm nights</td><td>2008–2025</td><td>1.21</td><td>1.00</td></tr><tr><td>Smoky days</td><td>2006–2014</td><td>1.61</td><td>0.99</td></tr><tr><td>Smoky days</td><td>2015–2024</td><td>1.73</td><td>1.02</td></tr></tbody></table></div>
+<p>On raw numbers, smoky days had 61% more strikes, then 73% more in the later years. That would've made a great headline, and it's fake. Fire season overlaps with fall migration. Geomagnetic storms cluster around the equinoxes, which is when birds migrate too. Hold the season fixed and both effects vanish.</p>
+<p>The storm result even flipped direction between periods, which should make you suspicious on its own.</p>
+<h2>The near miss</h2>
+<p>People seemed to file more supplement complaints with the FDA after a supplement got a burst of attention on Wikipedia. Reports ran 48% higher in the first five years. The adjusted p-value was 0.0502 and my cutoff was 0.05.</p>
+<p>I left the cutoff alone. In the held-back years the effect was 2%, basically flat.</p>
+<h2>The one that passed and still died</h2>
+<p>Official storm records list about one death for every four crash deaths that happen in snow during winter storms. That passed the first test and the replication, and a second AI agent rebuilt the analysis from the plan and matched every number.</p>
+<p>Then the audit asked a better question. Were those crashes caused by the storm? Total road deaths were actually lower on storm days than on matched days without a storm, probably because fewer people drive. So there was no hidden harm for the storm record to miss, and I killed it.</p>
+<p>The one-in-four figure is still true as bookkeeping. It matters if you use the official toll to describe who died during a storm.</p>
+<h2>All eleven</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Results table"><table><thead><tr><th>Study</th><th>Verdict</th><th>What I asked</th><th>What happened</th></tr></thead><tbody><tr><td>A</td><td><span class="v v-NULL">NULL</span></td><td>Do big power outages change which fatal crashes happen?</td><td>No change at traffic signals or for pedestrians in the dark, in either period. Effects up to about 1.5 times can't be ruled out.</td></tr><tr><td>B</td><td><span class="v v-NULL">NULL</span></td><td>Do geomagnetic storms make planes hit more birds?</td><td>Storm nights matched quiet nights. Effects bigger than about 8% are ruled out.</td></tr><tr><td>C</td><td><span class="v v-NULL">NULL</span></td><td>Do outages raise failure reports for home medical devices?</td><td>No. A later bump came mostly from one bed manufacturer filing reports in batches.</td></tr><tr><td>D</td><td><span class="v v-NULL">NULL</span></td><td>Do supplement complaints rise after a Wikipedia attention spike?</td><td>Adjusted p was 0.0502 against a 0.05 line, then the held-back years came in flat at 1.02.</td></tr><tr><td>E</td><td><span class="v v-NULL">NULL</span></td><td>Does wildfire smoke over airports raise bird strikes?</td><td>No. The ratio was 0.99 and then 1.02.</td></tr><tr><td>G1</td><td><span class="v v-NULL">NULL</span></td><td>Does the FDA device database miss outage deaths that storm records catch?</td><td>The two counts nearly matched, then pointed the other way in the later years.</td></tr><tr><td>G2</td><td><span class="v v-BLOCKED">STOPPED</span></td><td>Do storm records miss excess deaths after big outages?</td><td>Weekly state death counts were too noisy to test it.</td></tr><tr><td>G8</td><td><span class="v v-BLOCKED">STOPPED</span></td><td>Do storm records miss generator carbon monoxide poisonings?</td><td>Only 448 sampled cases in 11 years. Too thin.</td></tr><tr><td>G11</td><td><span class="v v-NULL">NULL</span></td><td>Do scam-call complaints rise after a disaster declaration?</td><td>Up 5.2% at first. It didn't survive correction and the later years went the other way.</td></tr><tr><td>G12</td><td><span class="v v-KILLED">KILLED</span></td><td>Do storm records miss winter road deaths?</td><td>Passed both statistical bars, then failed an independent audit.</td></tr><tr><td>G13</td><td><span class="v v-BLOCKED">STOPPED</span></td><td>Do storm records miss deaths in extreme heat weeks?</td><td>Weekly state death counts were too noisy again.</td></tr></tbody></table></div>
+<h2>What I'd chase next</h2>
+<p>Across the ten biggest US outage days from 2015 to 2024, device reports to the FDA that mention a power outage were only 6% above normal. Those days include Hurricane Irma and the 2021 Texas freeze. If a home oxygen machine stops because the power is out, that system may never hear about it. I haven't tested that properly, so treat it as a lead.</p>
+<p>Testing it needs deaths or emergency visits by county or by day. The public sources I could use only had weekly deaths by state, and that's what stopped three of these studies.</p>
+<p>If you're planning something similar, compare days within the same season before you believe anything. Then ask what would have happened anyway.</p>
+<p style="margin-top:56px"><a href="/research/">← All research</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>
