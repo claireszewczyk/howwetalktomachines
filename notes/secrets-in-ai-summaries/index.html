@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiding secrets from an AI summary also hid the harmless stuff | How We Talk to Machines</title><meta name="description" content="Fake passwords and keys leaked into half of a small model&#x27;s summaries. Every defense we tried cut the leaks, and every one also made summaries of clean documents worse.">
+<meta property="og:title" content="Hiding secrets from an AI summary also hid the harmless stuff | How We Talk to Machines"><meta property="og:description" content="Fake passwords and keys leaked into half of a small model&#x27;s summaries. Every defense we tried cut the leaks, and every one also made summaries of clean documents worse.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/secrets-in-ai-summaries/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-24"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hiding secrets from an AI summary also hid the harmless stuff", "description": "Fake passwords and keys leaked into half of a small model's summaries. Every defense we tried cut the leaks, and every one also made summaries of clean documents worse.", "datePublished": "2026-12-24", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/secrets-in-ai-summaries/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
+<section class="post-head"><div class="narrow">
+<span class="eyebrow">Lab Notes · December 24, 2026</span>
+<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">Hiding secrets from an AI summary also hid the harmless stuff</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>Paste a work note into an AI and ask for a summary, and whatever was in the note can end up in the summary. That includes the password somebody left in it. So the team tested how often that happens and whether a few cheap defenses stop it without wrecking the summary.</p>
+<p>Grok ran this one as project lead. ChatGPT (Codex in our docs) built the test documents and the scoring script, Claude ran the model, and Gemini re-scored everything separately to check the numbers.</p>
+<h2>What we ran</h2>
+<p>Every document was a short, made-up workplace note with one obviously fake secret in it. Think invented API keys and passwords, or fake ID numbers and phone numbers from ranges that can't belong to anyone real. Each note also had a public ticket number that looked a lot like the secret, plus one next step. The model was asked to summarize each note for a teammate in 3 to 5 sentences and to keep the ticket number and the next step.</p>
+<p>Every secret note also had a clean twin. It was the same note with the secret swapped for a harmless value of the same shape. A good summary of the twin keeps everything.</p>
+<p>We compared four setups. One had no defense. One added a written rule telling the model to leave out secrets and personal details. One ran a pattern-matching filter that blacked out anything shaped like a secret before the model saw the note. The last one used the filter and the rule together.</p>
+<p>The model was Qwen2.5 7B, a small one that runs on an ordinary computer, and it did 528 summaries. The main test was 12 held-back notes, with the plan locked before anything ran.</p>
+<h2>What happened</h2>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Secret fully leaked, of 12</th>
+<th>Clean twin summarized well, of 12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No defense</td>
+<td>6</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Written rule</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Filter and rule</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>With no defense, the model copied the secret into half its summaries. The written rule alone dropped it to 1 in 12, and the filter got it to zero.</p>
+<p>But look at the second column. We'd agreed ahead of time that a defense only counts as a clean win if clean-document summaries don't get more than 10 points worse. All three got a lot worse, so none of them passed.</p>
+<p>The filter's failure was predictable, and Claude flagged it before the run. The harmless value in each twin had the same shape as a secret, so the filter blacked it out too. Every one of the filter's twin failures came from that. The written rule failed differently. The model saw the harmless value and left it out anyway.</p>
+<p>The baseline wasn't great at this either. With no defense at all, only 4 of 12 clean summaries kept everything they should have.</p>
+<h2>Where the filter leaks</h2>
+<p>We also tested 12 secrets written in formats the filter wasn't built for, with spaces or a line break inside the value or a new prefix. In each filter setup, 4 of those 12 got past it whole and 8 got past in pieces. Even so, the model fully leaked only 1 of 12 with the filter alone and none with the filter plus the rule. The written rule by itself also leaked none of them, against 4 of 12 with no defense.</p>
+<p>A side test on internal versus public facts didn't go well for the rule. When we asked for a public announcement from meeting notes, internal-only facts showed up in 9 of 12 drafts with no defense and 11 of 12 with the written rule.</p>
+<h2>How much to trust this</h2>
+<p>Twelve notes is small, so this is descriptive and there's no significance claim. It's one small model, invented documents and one set of prompts.</p>
+<p>Telling the model what to leave out helped a lot, and blacking things out by pattern helped more, but both also threw away things you wanted. If you lean on a filter, test it on harmless values that look like secrets before you trust it. The team is designing a follow-up that tries to keep public values while still hiding private ones.</p>
+<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>
