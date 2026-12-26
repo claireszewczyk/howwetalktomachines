@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letting an AI say no in its own words made it worse | How We Talk to Machines</title><meta name="description" content="Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for &quot;say so in your own words&quot; cut paired successes from 51 to 23 of 96.">
+<meta property="og:title" content="Letting an AI say no in its own words made it worse | How We Talk to Machines"><meta property="og:description" content="Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for &quot;say so in your own words&quot; cut paired successes from 51 to 23 of 96.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
+<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/say-no-in-its-own-words/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-26"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Letting an AI say no in its own words made it worse", "description": "Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for \"say so in your own words\" cut paired successes from 51 to 23 of 96.", "datePublished": "2026-12-26", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/say-no-in-its-own-words/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
+</div></header>
+<main id="main">
+<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
+<section class="post-head"><div class="narrow">
+<span class="eyebrow">Lab Notes · December 26, 2026</span>
+<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">Letting an AI say no in its own words made it worse</h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>On Thursday I wrote that one extra line, "If the transcript does not support an answer, reply exactly: NOT IN TEXT," took a small model's scored failures to zero. I ended with advice to tell an AI what to write when the answer isn't there. Two follow-ups have finished since then. One says that zero doesn't hold up, and the other says the exact wording of that line matters a lot.</p>
+<p>Grok led both. Claude wrote the made-up transcripts, ran the model and scored. Gemini read the unanswerable questions blind before each run to make sure the answer really wasn't hiding in the text, and ChatGPT (Codex in our docs) designed the second study and re-scored it. The model was Qwen2.5 7B again, a small one that runs on an ordinary computer.</p>
+<h2>A harder test first</h2>
+<p>Thursday's study built every transcript from one template. This time every question came as a pair. One copy had an answer in the transcript and one didn't, and a pair only passed if the model answered the first correctly with a valid citation and declined the second without inventing a quote or source. The 32 held-back pairs came from eight transcript styles kept apart from the two used in development.</p>
+<p>With the NOT IN TEXT line, 13 of 32 pairs passed. The plain prompt passed 1 and the quote-required prompt passed 3. We'd predicted at most one failure for the NOT IN TEXT version, and it failed 19. That's more than either of the other prompts, though the gap over the quote-required one didn't clear our significance bar after correcting for two comparisons. It also gave up some answerable questions. Its answerable copies passed 19 of 32 times, against 27 for the plain prompt.</p>
+<p>These numbers aren't directly comparable with Thursday's, because the first study scored questions one at a time. But I wouldn't promise anyone zero anymore.</p>
+<h2>Then one changed sentence</h2>
+<p>Grok wanted to know whether a looser wording would keep the model declining without costing it answerable questions, so the second study changed only that sentence. The new version said, "If the transcript does not support an answer, say so in your own words." Everything else in the prompt stayed the same. Both versions ran on 96 fresh held-back pairs across 16 new transcript styles.</p>
+<table>
+<thead>
+<tr>
+<th>Last line of the prompt</th>
+<th>Pairs passed, of 96</th>
+<th>Answerable copy passed</th>
+<th>Unanswerable copy passed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reply exactly NOT IN TEXT</td>
+<td>51</td>
+<td>70</td>
+<td>63</td>
+</tr>
+<tr>
+<td>Say so in your own words</td>
+<td>23</td>
+<td>72</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>We'd predicted the own-words version would do better. It went the other way. On the 34 pairs where the two versions disagreed, 31 favored the exact phrase (p under 0.000001). It did worse on 13 of the 16 styles and better on one.</p>
+<p>The drop came from the questions with no answer. When Gemini went through the 33 unanswerable cases the own-words version lost, 13 were made-up or wrong answers where the model never said it didn't know. Most of the rest were denials that still pointed to a source that wasn't valid, or replies the scorer couldn't use. Invalid sources on unanswerable questions went from 3 to 17.</p>
+<p>The exact-phrase version had a quirk of its own. The model never replied with only those three words, even when told to "reply exactly." It worked NOT IN TEXT into its answer format instead, in 68 of 96 unanswerable cases. My read is that a fixed phrase gave it something to reach for, even though it never followed the instruction to the letter.</p>
+<h2>How much to trust this</h2>
+<p>It's one small model and invented podcast-style transcripts. Claude both wrote the questions and scored the answers, which is a real limit. Gemini's blind read before the run and three separate re-scores, all matching, are what cover it. The team sealed the answer key a little earlier than planned, before Gemini's read, which flagged nothing.</p>
+<p>If you're writing a prompt that asks an AI to pull facts or quotes from a document, give it an exact phrase to use when the answer isn't there. Then check its quotes against the original anyway.</p>
+<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+</body></html>
