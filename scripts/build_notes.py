@@ -8,6 +8,7 @@ title: The post title
 date: 2026-12-19
 summary: One or two sentences for the list, the feed and search results.
 tag: Site news
+prop: robot        (optional, picks the photo. Any file name in assets/props without .webp)
 ---
 Post body in Markdown.
 
@@ -21,7 +22,7 @@ import markdown
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from sitekit import page, SITE_URL  # noqa: E402
+from sitekit import page, prop, SITE_URL  # noqa: E402
 
 AUTHOR = "Claire Szewczyk"
 
@@ -41,7 +42,7 @@ def read_post(path):
     words = len(re.findall(r"\w+", m.group(2)))
     return {
         "title": meta["title"], "summary": meta["summary"], "tag": meta.get("tag", "Lab Notes"),
-        "date": date, "slug": slug, "url": f"/notes/{slug}/",
+        "prop": meta.get("prop", ""), "date": date, "slug": slug, "url": f"/notes/{slug}/",
         "body": markdown.markdown(m.group(2), extensions=["tables"]),
         "minutes": max(1, round(words / 220)),
     }
@@ -53,7 +54,28 @@ def nice(d):
 
 posts = [read_post(p) for p in glob.glob(os.path.join(ROOT, "content/notes/*.md"))]
 posts = [p for p in posts if p["date"] <= dt.date.today()]   # future-dated posts wait
-posts.sort(key=lambda p: p["date"], reverse=True)
+posts.sort(key=lambda p: (p["date"], p["slug"]))
+
+# ---- pick a photo and a color for each post ----
+# Oldest first, so a post keeps its look when newer ones arrive. A tag that isn't listed here uses DEFAULT.
+LOOKS = {
+    "Site news": ["boombox", "mic", "handphone"],
+    "Brain-model tests": ["brain", "ufo", "grave"],
+    "Neglected datasets": ["pigeon", "thermo", "magnify"],
+    "Methods": ["lock", "stamp", "clock"],
+    "Human-AI interaction": ["redphone", "cans", "typewriter"],
+    "Four-agent studies": ["robot", "micro", "floppy", "toaster", "robot_pu", "vending", "cans", "mic"],
+}
+DEFAULT = ["robot_pu", "typewriter", "boombox", "toaster", "cans", "clock"]
+COLORS = ["yellow", "pink", "mint", "orange", "sky", "lilac"]
+seen = {}
+for i, p in enumerate(posts):
+    props = LOOKS.get(p["tag"], DEFAULT)
+    n = seen[p["tag"]] = seen.get(p["tag"], -1) + 1
+    if not os.path.exists(os.path.join(ROOT, "assets/props", p["prop"] + ".webp")):
+        p["prop"] = props[n % len(props)]
+    p["color"] = "k-" + COLORS[i % len(COLORS)]
+posts.reverse()
 
 # ---- one page per post ----
 for p in posts:
@@ -65,34 +87,35 @@ for p in posts:
         "mainEntityOfPage": SITE_URL + p["url"],
     })
     body = f"""
-<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
-<section class="post-head"><div class="narrow">
-<span class="eyebrow">Lab Notes · {nice(p['date'])}</span>
-<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">{html.escape(p['title'])}</h1>
-<div class="byline"><span class="pill">{AUTHOR}</span><span class="pill">{p['minutes']} min read</span><span class="pill">{html.escape(p['tag'])}</span></div>
+<section class="post-head {p['color']}"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>{html.escape(p['title'])}</h1>
+<div class="byline"><span class="pill">{nice(p['date'])}</span><span class="pill">{AUTHOR}</span><span class="pill">{p['minutes']} min read</span><span class="pill">{html.escape(p['tag'])}</span></div></div>
+{prop(p['prop'])}
 </div></section>
 <article class="narrow prose entry" style="padding-bottom:90px">{p['body']}
-<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
 """
     page(ROOT, p["url"], f"{html.escape(p['title'])} | How We Talk to Machines", html.escape(p["summary"]), body, "/notes/",
          head_extra=f'<meta property="article:published_time" content="{p["date"].isoformat()}"><script type="application/ld+json">{ld}</script>')
 
 # ---- Lab Notes index ----
-LATEST = '<span class="tag new">Latest</span>'
-rows = "".join(
-    f'<li><a class="row" href="{p["url"]}"><span class="when">{p["date"].strftime("%b %-d, %Y")}<br>{html.escape(p["tag"])}</span>'
-    f'<span><h2>{html.escape(p["title"])}</h2><p>{html.escape(p["summary"])}</p><strong>Read the post →</strong></span>'
-    f'<span>{LATEST if i == 0 else ""} {p["minutes"]} min read</span></a></li>'
-    for i, p in enumerate(posts))
+def card(p, latest=False, heading="h2"):
+    flag = ' <span class="tag">Latest</span>' if latest else ""
+    return (f'<a class="card {p["color"]}" href="{p["url"]}"><div class="art"><img src="/assets/props/{p["prop"]}.webp" alt=""></div>'
+            f'<div class="body"><div class="num">{p["date"].strftime("%b %-d, %Y")}, {html.escape(p["tag"])}{flag}</div>'
+            f'<{heading}>{html.escape(p["title"])}</{heading}><p>{html.escape(p["summary"])}</p>'
+            f'<span class="go">Read it, {p["minutes"]} min</span></div></a>')
+
+
 index = f"""
-<section class="cover journal"><div class="wrap split">
-<div><span class="eyebrow">Claire Szewczyk</span>
-<h1>Lab <em>Notes.</em></h1>
+<section class="head-block k-mint"><div class="wrap">
+<div><h1>Lab <em>notes</em></h1>
 <p>Short posts between research notes. Tests as they run, ideas that got killed and how the work gets done.</p>
-<a class="story-link" href="/feed.xml">Follow by RSS ↗</a></div>
-<img src="/assets/notebook.svg" alt="" width="480" height="310">
+<div class="btnrow"><a class="btn alt" href="/feed.xml">Follow by RSS</a></div></div>
+{prop("typewriter", "wide")}
 </div></section>
-<section class="section archive"><div class="wrap"><ul class="rows">{rows}</ul></div></section>
+<section class="section"><div class="wrap posts">{"".join(card(p, i == 0) for i, p in enumerate(posts))}</div></section>
 """
 page(ROOT, "/notes/", "Lab Notes | How We Talk to Machines",
      "Shorter posts from How We Talk to Machines, written while the work is happening.", index, "/notes/")
@@ -102,10 +125,9 @@ home_path = os.path.join(ROOT, "index.html")
 home = open(home_path, encoding="utf-8").read()
 if posts:
     p = posts[0]
-    card = (f'<a class="card" href="{p["url"]}"><div class="mini paper"><img src="/assets/notebook.svg" alt=""></div><div class="num"><span>Lab Notes · {p["date"].strftime("%b %-d")}</span>'
-            f'<span class="tag">Post</span></div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["summary"])}</p>'
-            f'<span class="go">Read the post →</span></a>')
-    home = re.sub(r"<!--LATEST-NOTE-->.*?<!--/LATEST-NOTE-->", f"<!--LATEST-NOTE-->{card}<!--/LATEST-NOTE-->", home, flags=re.S)
+    # Yellow keeps it apart from the two research cards beside it
+    latest = card({**p, "color": "k-yellow"}, True, "h3").replace("\\", "\\\\")
+    home = re.sub(r"<!--LATEST-NOTE-->.*?<!--/LATEST-NOTE-->", f"<!--LATEST-NOTE-->{latest}<!--/LATEST-NOTE-->", home, flags=re.S)
     open(home_path, "w", encoding="utf-8").write(home)
 
 # ---- RSS feed ----

@@ -3,6 +3,7 @@ title: Hiding secrets from an AI summary also hid the harmless stuff
 date: 2026-12-24
 summary: Fake passwords and keys leaked into half of a small model's summaries. Every defense we tried cut the leaks, and every one also made summaries of clean documents worse.
 tag: Four-agent studies
+prop: lock
 ---
 Paste a work note into an AI and ask for a summary, and whatever was in the note can end up in the summary. That includes the password somebody left in it. So the team tested how often that happens and whether a few cheap defenses stop it without wrecking the summary.
 

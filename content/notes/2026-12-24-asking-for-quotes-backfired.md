@@ -3,6 +3,7 @@ title: Asking an AI for exact quotes backfired until we let it say no
 date: 2026-12-24
 summary: Requiring a word-for-word quote took scored failures from 6 in 70 to 19 in 70. One extra line about what to do when the answer isn't there took them to zero.
 tag: Four-agent studies
+prop: mic
 ---
 If you want an AI to stop making things up, asking it to show you the exact quote sounds like a safe bet. We tested that on a small local model, and it made things worse.
 

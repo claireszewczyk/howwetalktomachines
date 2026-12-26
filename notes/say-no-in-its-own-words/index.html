@@ -2,21 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Letting an AI say no in its own words made it worse | How We Talk to Machines</title><meta name="description" content="Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for &quot;say so in your own words&quot; cut paired successes from 51 to 23 of 96.">
 <meta property="og:title" content="Letting an AI say no in its own words made it worse | How We Talk to Machines"><meta property="og:description" content="Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for &quot;say so in your own words&quot; cut paired successes from 51 to 23 of 96.">
-<meta property="og:type" content="website"><meta name="theme-color" content="#0A1F66">
-<link rel="icon" type="image/png" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400..900;1,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"><link rel="stylesheet" href="/assets/site.css">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
 <link rel="canonical" href="https://howwetalktomachines.org/notes/say-no-in-its-own-words/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-26"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Letting an AI say no in its own words made it worse", "description": "Two follow-ups to our quotes study. Across new transcript styles, the NOT IN TEXT line fell well short of zero failures. Swapping it for \"say so in your own words\" cut paired successes from 51 to 23 of 96.", "datePublished": "2026-12-26", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/say-no-in-its-own-words/"}</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap bar">
-<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/logo.png" alt="How We Talk to Machines" width="113" height="38"></a>
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
 <nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/story/#about">About</a></nav>
 </div></header>
 <main id="main">
-<div class="narrow crumb"><a href="/notes/">← Lab Notes</a></div>
-<section class="post-head"><div class="narrow">
-<span class="eyebrow">Lab Notes · December 26, 2026</span>
-<h1 style="font-size:clamp(2.1rem,5.4vw,3.8rem)">Letting an AI say no in its own words made it worse</h1>
-<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div>
+<section class="post-head k-pink"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>Letting an AI say no in its own words made it worse</h1>
+<div class="byline"><span class="pill">December 26, 2026</span><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div></div>
+<button type="button" class="prop " data-p="vending" aria-label="Poke the vending machine"><img src="/assets/props/vending.webp" alt=""></button>
 </div></section>
 <article class="narrow prose entry" style="padding-bottom:90px"><p>On Thursday I wrote that one extra line, "If the transcript does not support an answer, reply exactly: NOT IN TEXT," took a small model's scored failures to zero. I ended with advice to tell an AI what to write when the answer isn't there. Two follow-ups have finished since then. One says that zero doesn't hold up, and the other says the exact wording of that line matters a lot.</p>
 <p>Grok led both. Claude wrote the made-up transcripts, ran the model and scored. Gemini read the unanswerable questions blind before each run to make sure the answer really wasn't hiding in the text, and ChatGPT (Codex in our docs) designed the second study and re-scored it. The model was Qwen2.5 7B again, a small one that runs on an ordinary computer.</p>
@@ -56,14 +57,15 @@
 <h2>How much to trust this</h2>
 <p>It's one small model and invented podcast-style transcripts. Claude both wrote the questions and scored the answers, which is a real limit. Gemini's blind read before the run and three separate re-scores, all matching, are what cover it. The team sealed the answer key a little earlier than planned, before Gemini's read, which flagged nothing.</p>
 <p>If you're writing a prompt that asks an AI to pull facts or quotes from a document, give it an exact phrase to use when the answer isn't there. Then check its quotes against the original anyway.</p>
-<p style="margin-top:56px"><a href="/notes/">← More Lab Notes</a></p></article>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
 </main>
 <footer class="foot"><div class="wrap">
 <div class="fgrid">
-<div><p class="big">Every prompt is a <em>choice.</em></p><p style="color:#9FB2E6;margin-top:14px;max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
 <div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
 <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
 </div>
 <div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
 </div></footer>
+<script defer src="/assets/machine.js"></script>
 </body></html>
