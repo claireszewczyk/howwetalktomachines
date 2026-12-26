@@ -96,11 +96,15 @@ if (form && window.CH1) {
     // On a phone the TV sits below the box, so bring it into view
     if (innerWidth <= 820) { input.blur(); setTimeout(() => tv.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }), 80); }
   }
-  form.addEventListener('submit', e => {
-    e.preventDefault(); const t = input.value.trim();
+  // Click and Enter are handled directly, because some embedded previews block form submits
+  const send = () => {
+    const t = input.value.trim();
     if (!words(t)) { show(pick(['You have to type something. That’s the deal.', 'Hello?', 'Strong silent type, huh.'])); input.focus(); return; }
     respond(t.slice(0, 2000)); if (innerWidth > 820) input.select();
-  });
+  };
+  form.addEventListener('submit', e => e.preventDefault());
+  $('button', form).addEventListener('click', e => { e.preventDefault(); send(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); send(); } });
   const easy = P.filter(p => p[6] > 2 && p[6] < 14 && ![6, 8].includes(p[3]));
   $('#real').addEventListener('click', () => { input.value = pick(easy)[0]; respond(input.value); });
 }
