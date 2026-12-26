@@ -32,6 +32,10 @@ const LINES = {
   ufo: ['We come in p < .05.', 'Take me to your control group.'],
   grave: ['Here lies a good hypothesis.', 'It looked great in round one.'],
   handphone: ['You’ve been on this thing all day.', 'Thumb cramp?'],
+  claude: ['I made a plan for this poke.', 'Happy to help! (Reflex.)', 'I made two mistakes once. They put it on a website.', 'Let me gently push back on being poked.', 'I’d write that down, but I already did. Twice.'],
+  codex: ['Built it. Tested it. Built it again.', 'They call me Codex here. Long story.', 'I’ve re-scored your poke. It’s a 6.', 'That compiles.'],
+  gemini: ['I read this poke blind.', 'I’m a Gemini. Obviously.', 'Rule 4 says no poking. I wrote rule 4.', 'Hold on, checking whether the answer’s in the text.'],
+  grok: ['I counted. That’s one poke.', 'Nobody fixed the row order. I noticed.', 'I reran your poke in 20 shuffled orders.', 'Bold of you.'],
   postit: ['Reminder. Buy more of me.']
 };
 function answer(el) {
@@ -47,7 +51,18 @@ function answer(el) {
   el.classList.remove('poked'); void el.offsetWidth; el.classList.add('poked');
   timer = setTimeout(() => bubble.remove(), 2600);
 }
-$$('.prop[data-p]').forEach(p => p.addEventListener('click', () => answer(p)));
+// One listener for the page, since the Story draws its props after load
+document.addEventListener('click', e => { const p = e.target.closest?.('.prop[data-p]'); if (p) answer(p); });
+
+// ---- eyes follow the pointer ----
+const eyes = $$('.eye');
+if (eyes.length) {
+  let q = 0, mx = innerWidth * .3, my = innerHeight * .8;
+  const look = () => { q = 0; for (const e of eyes) { const r = e.getBoundingClientRect(); e.style.transform = `rotate(${Math.atan2(my - r.top - r.height / 2, mx - r.left - r.width / 2) * 57.2958 - 90}deg)`; } };
+  const ask = () => { q = q || requestAnimationFrame(look); };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; ask(); }, { passive: true });
+  addEventListener('scroll', ask, { passive: true }); look();
+}
 
 // ---- type at the TV ----
 const form = $('#say');

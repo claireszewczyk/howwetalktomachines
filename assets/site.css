@@ -1,6 +1,8 @@
 /* How We Talk to Machines. People speak in Bagel Fat One, machines answer in Pixelify Sans. */
 @font-face{font-family:Bagel;src:url(/assets/fonts/bagel.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pixel;src:url(/assets/fonts/pixel.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* numerals come from Jersey 10, because Pixelify's 5 reads as an S */
+@font-face{font-family:Pixel;src:url(/assets/fonts/pixel-num.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+25,U+30-39;size-adjust:132%}
 @font-face{font-family:Rubik;src:url(/assets/fonts/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:Rubik;src:url(/assets/fonts/rubik-i.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
 :root{--ink:#141B5C;--orange:#FF7A1A;--blue:#2F47FF;--mint:#7DF5DC;--pink:#FF9DD0;--yellow:#FFD63D;--lilac:#C8B8FF;--sky:#A9DCFF;--paper:#fff;--soft:#F1F2FF;--muted:#444B86;--pad:clamp(18px,4.5vw,72px)}
@@ -257,3 +259,24 @@ footer.foot .fgrid{grid-template-columns:1fr 1fr}footer.foot .fgrid>:first-child
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .talk h1 .pxb{display:inline-block;font-style:normal;background:var(--ink);color:var(--mint);padding:.02em .16em .13em .14em;margin-top:.07em}
 .prose a{overflow-wrap:anywhere}
+
+/* about */
+.me-block{background:var(--pink);overflow:clip}
+.me-block .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:0 4vw;align-items:end;padding-top:clamp(36px,5vw,80px)}
+.me-block .txt{padding-bottom:clamp(40px,5vw,80px)}
+.me-block p{font-size:clamp(1.12rem,1.5vw,1.4rem);line-height:1.5;max-width:34em}
+.me-block .pic{position:relative;align-self:end;line-height:0;isolation:isolate}
+.me-block .pic:before{content:"";position:absolute;z-index:-1;left:4%;right:-6%;bottom:-22%;aspect-ratio:1;border-radius:50%;background:var(--yellow)}
+.me-block .pic img{width:100%;max-height:76vh;object-fit:contain;object-position:bottom}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);list-style:none;margin:0;padding:0}
+.crew h3{font-size:clamp(1.7rem,2.4vw,2.5rem);margin:20px 0 4px}
+.crew .job{font-weight:600;margin-bottom:10px}.crew p{margin:0}
+.face{position:relative;aspect-ratio:1;width:100%;background:var(--f)}
+.prop.face img{position:absolute;width:39%;top:22%;border-radius:50%;transition:none}
+.prop.face img:first-child{left:9%}.prop.face img:last-child{right:9%}
+.rulesgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}
+.rulesgrid li{background:#fff;border-radius:32px 32px 32px 6px;padding:26px 28px}.rulesgrid li:nth-child(even){border-radius:32px 32px 6px 32px}
+.rulesgrid h3{margin-bottom:10px}.rulesgrid p{margin:0}
+.belief{background:var(--ink);color:#fff}.belief blockquote{margin:0;font:400 clamp(2rem,5vw,4.9rem)/1.04 Bagel,sans-serif;max-width:17em;text-wrap:balance}.belief em{font-family:Pixel,monospace;font-weight:700;font-style:normal;color:var(--mint)}
+@media(max-width:900px){.me-block .wrap{grid-template-columns:1fr}.me-block .txt{padding-bottom:10px}.me-block .pic{width:min(84%,400px);margin:auto}.crew,.rulesgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.rulesgrid{grid-template-columns:1fr}.crew{gap:30px 18px}}

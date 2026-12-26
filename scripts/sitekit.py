@@ -16,7 +16,7 @@ PROP_NAMES = {"tv": "television", "robot": "toy robot", "robot_pu": "purple toy 
               "clock": "alarm clock", "ufo": "flying saucer", "grave": "gravestone", "handphone": "phone", "postit": "sticky note", "lock": "padlock",
               "stamp": "rubber stamp", "brain": "rubber brain", "floppy": "floppy disk"}
 
-NAV = [("/", "Home"), ("/research/", "Research"), ("/notes/", "Lab Notes"), ("/story/", "The Story"), ("/story/#about", "About")]
+NAV = [("/", "Home"), ("/research/", "Research"), ("/notes/", "Lab Notes"), ("/story/", "The Story"), ("/about/", "About")]
 
 
 def page(SITE, path, title, desc, body, current, head_extra=""):
@@ -41,7 +41,7 @@ def page(SITE, path, title, desc, body, current, head_extra=""):
 <div class="fgrid">
 <div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
 <div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
-<div><h4>Elsewhere</h4><ul><li><a href="{REPO}">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/story/#about">Principles and funding</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="{REPO}">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
 </div>
 <div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
 </div></footer>

@@ -62,7 +62,7 @@ A finished study with a real write-up can get its own numbered note at `research
 
 ## Look
 
-People speak in Bagel Fat One and machines answer in Pixelify Sans. Human bubbles are round, machine bubbles have pixel corners (class `pxb`). In a heading, `<em>` is the machine voice, so use it for a word or two. Flat color, photo props, no outlines and no hard shadows. Fonts are in `assets/fonts/`, nothing loads from Google except on the Story.
+People speak in Bagel Fat One and machines answer in Pixelify Sans. Human bubbles are round, machine bubbles have pixel corners (class `pxb`). In a heading, `<em>` is the machine voice, so use it for a word or two. Flat color, photo props, no outlines and no hard shadows. Fonts are in `assets/fonts/`, nothing loads from Google.
 
 Props are licensed Envato photos, cut out for this site. Use them here only. Each one says something when it's poked, and the lines are in `LINES` at the top of `assets/machine.js`. Jokes there never state a result.
 
@@ -70,7 +70,8 @@ Props are licensed Envato photos, cut out for this site. Use them here only. Eac
 
 - `index.html` home. The `<!--LATEST-NOTE-->` block is filled by the build. Edit the rest by hand.
 - `research/` research notes, one folder each. `research/index.html` lists them by hand.
-- `story/` the original 11-chapter scrolling page. Leave it alone. It needs `/support.js`, `/vendor/`, `/ch1-data.js` and `/japan-map.js` at the root.
+- `about/` who runs the lab, edited by hand.
+- `story/` the 11-chapter scrolling page. Leave it alone. It needs `/support.js`, `/vendor/`, `/ch1-data.js` and `/japan-map.js` at the root. `assets/story.css` styles its menu, chapter openers and footer.
 - `scripts/sitekit.py` shared header, footer and `prop()`. `scripts/build_notes.py` the post builder, which rewrites every post page with the current look.
 - `assets/site.css` styles for every page except the Story. `assets/machine.js` the props, the home page TV and the wall of tests. `assets/tests.js` the wall's data, taken from `files/ubm-test-registry.csv`.
 - `404.html` the not-found page.
