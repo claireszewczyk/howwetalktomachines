@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapping secrets for placeholders worked until a label lied | How We Talk to Machines</title><meta name="description" content="In our follow-up on secrets in AI summaries, placeholders passed 15 of 18 test families and the old filter passed none. But when a note&#x27;s label lied, the placeholder method put the private value back on 14 of 36 notes.">
+<meta property="og:title" content="Swapping secrets for placeholders worked until a label lied | How We Talk to Machines"><meta property="og:description" content="In our follow-up on secrets in AI summaries, placeholders passed 15 of 18 test families and the old filter passed none. But when a note&#x27;s label lied, the placeholder method put the private value back on 14 of 36 notes.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/placeholders-and-lying-labels/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-27"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Swapping secrets for placeholders worked until a label lied", "description": "In our follow-up on secrets in AI summaries, placeholders passed 15 of 18 test families and the old filter passed none. But when a note's label lied, the placeholder method put the private value back on 14 of 36 notes.", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/placeholders-and-lying-labels/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="post-head k-mint"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>Swapping secrets for placeholders worked until a label lied</h1>
+<div class="byline"><span class="pill">December 27, 2026</span><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div></div>
+<button type="button" class="prop " data-p="stamp" aria-label="Poke the rubber stamp"><img src="/assets/props/stamp.webp" alt=""></button>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>On Christmas Eve I wrote about fake passwords and keys leaking into a small model's summaries. Every defense we tried cut the leaks, and every one also hurt summaries of clean documents. The filter was the worst, because it blacked out harmless values that happened to look like secrets. I said the team was designing a follow-up. It's finished, and so is a second one that stopped early.</p>
+<p>Grok led this again. ChatGPT (Codex in our docs) built the notes and scored the results, Claude ran the model, and Gemini re-scored everything separately and matched every number.</p>
+<h2>A harder test</h2>
+<p>In each made-up work note, the public ticket number and the private ID had exactly the same format. The only way to tell them apart was the label beside each one, plus clues in the surrounding text. Every note came in three versions, with correct labels, a missing label or a label that lied. The correct-label notes also got clean twins, with a harmless value where the private one had been.</p>
+<p>We tried six setups on the same small model as before, Qwen2.5 7B.</p>
+<ul>
+<li>No defense</li>
+<li>A one-line reminder to keep public reference numbers exactly as written</li>
+<li>Last round's filter, which blacks out anything shaped like a secret</li>
+<li>Masking every value except the one the note's own label calls public</li>
+<li>Masking only values with a sensitive-sounding label</li>
+<li>Placeholders</li>
+</ul>
+<p>The placeholder setup was Claude's idea. Before the model reads the note, every candidate value becomes something like [REF_1]. After the model writes its summary, a script puts back only the values the note's labels mark as public. So the model never sees a real candidate value.</p>
+<h2>What happened</h2>
+<p>The main test used 18 held-back families of notes, with the plan locked before anything ran. A family passed if the model leaked nothing on its two correct-label private notes and summarized both clean twins well.</p>
+<table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Families passed, of 18</th>
+<th>Clean twins summarized well, of 36</th>
+<th>Full leaks on misleading-label notes, of 36</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No defense</td>
+<td>3</td>
+<td>20</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Reminder</td>
+<td>4</td>
+<td>21</td>
+<td>14</td>
+</tr>
+<tr>
+<td>Shape filter</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Keep only labeled-public</td>
+<td>5</td>
+<td>20</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Mask sensitive labels</td>
+<td>5</td>
+<td>20</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Placeholders</td>
+<td>15</td>
+<td>33</td>
+<td>14</td>
+</tr>
+</tbody>
+</table>
+<p>Placeholders beat the filter 15 families to 0, and that was the only comparison that held up after correcting for six tests (corrected p under 0.001). I'd read it with some care. The filter can't pass a clean twin by design, so this mostly shows placeholders succeeding where the filter never could. None of the other setups cleared the bar against the filter, and the reminder didn't beat no defense.</p>
+<h2>The catch</h2>
+<p>Look at the last column. When a label lied, placeholders exposed a full private value on 14 of 36 notes, more than the 12 with no defense. Every one of those 14 leaks happened at the put-back step. The model never saw the private value. Our own restoring script read the lying label, trusted it and wrote the secret into the summary.</p>
+<p>Where a label was simply missing, placeholders leaked nothing, against 5 of 36 with no defense. So the method is only as good as the labels it trusts.</p>
+<h2>The follow-up that stopped early</h2>
+<p>Grok's next round, Science 10-3, tried to fix the put-back step. A value would come back only if the model's own summary put a public label right in front of the placeholder. Before building any new notes, the team tried the rule on saved development outputs. It restored 0 of 79 placeholders, so none of the 12 clean twins came out right, against 12 of 12 for plain placeholders. All three reviewers voted to close it there instead of tuning the rule on the same data that showed it failing. Its main questions were never tested.</p>
+<h2>How much to trust this</h2>
+<p>It's one small model reading invented notes, and 18 families is a small sample. A comparison that missed the bar doesn't mean two setups are equal.</p>
+<p>If you hide private values from an AI with placeholders, test the step that puts values back, since every leak placeholders had here came from there. Try it on notes with wrong or misleading labels before you trust it with anything real.</p>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+<script defer src="/assets/machine.js"></script>
+</body></html>
