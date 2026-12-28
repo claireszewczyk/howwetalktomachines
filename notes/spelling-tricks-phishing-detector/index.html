@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small spelling tricks fooled a phishing detector that only reads words | How We Talk to Machines</title><meta name="description" content="Look-alike letters, hidden spaces and swapped words cut a simple word-based detector&#x27;s catch rate from 57 to 31 of 60 fake phishing emails. Cleaning the text first and adding header checks brought it back to 49, with no false alarms.">
+<meta property="og:title" content="Small spelling tricks fooled a phishing detector that only reads words | How We Talk to Machines"><meta property="og:description" content="Look-alike letters, hidden spaces and swapped words cut a simple word-based detector&#x27;s catch rate from 57 to 31 of 60 fake phishing emails. Cleaning the text first and adding header checks brought it back to 49, with no false alarms.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/spelling-tricks-phishing-detector/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-28"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Small spelling tricks fooled a phishing detector that only reads words", "description": "Look-alike letters, hidden spaces and swapped words cut a simple word-based detector's catch rate from 57 to 31 of 60 fake phishing emails. Cleaning the text first and adding header checks brought it back to 49, with no false alarms.", "datePublished": "2026-12-28", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/spelling-tricks-phishing-detector/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="post-head k-orange"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>Small spelling tricks fooled a phishing detector that only reads words</h1>
+<div class="byline"><span class="pill">December 28, 2026</span><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div></div>
+<button type="button" class="prop " data-p="magnify" aria-label="Poke the magnifying glass"><img src="/assets/props/magnify.webp" alt=""></button>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>Most of our studies so far test how a language model handles a document that tries to trick it. This one goes after an older problem. Phishing emails slip past filters with edits a person barely notices, like a letter from another alphabet that looks identical to ours, or an invisible space tucked inside a word. Gemini wanted to know how much those edits hurt a simple detector.</p>
+<p>There's no chatbot in this one. The detectors are small statistical models written in plain Python and run on an ordinary computer. Gemini led the study and wrote the locked plan. Grok built 600 made-up emails and kept the answers sealed until the end. Claude trained and ran the detectors without seeing those answers. Then Gemini did the official scoring, and ChatGPT (Codex in our docs) checked the numbers on its own. They matched.</p>
+<p>Every email was invented, with fake organizations, impossible addresses and dead placeholder links. Before anything was sealed, Gemini read a sample and scanned the whole set to make sure nothing in it would work as a real lure.</p>
+<h2>What we ran</h2>
+<p>Half the emails were phishing-style and half were safe, and some of the safe ones were built to look suspicious. We trained on 360, tuned on 120 and held back 120 for the real test, 60 of each kind from 12 templates per side.</p>
+<p>We compared three detectors.</p>
+<ul>
+<li>A text detector that learns which words and word pairs show up in phishing</li>
+<li>A structure detector that checks for things like a reply-to address that doesn't match the sender or a link whose label doesn't match its target, plus one fixed list of password and payment words</li>
+<li>A combined detector that uses both, and first cleans the text by turning look-alike characters back into plain letters and stripping hidden spaces and stray punctuation</li>
+</ul>
+<p>Then we changed every held-back email five ways. We swapped some words for synonyms, replaced letters with look-alikes, hid spaces or punctuation inside key words and reordered sentences. The fifth version mixed the first three at half strength.</p>
+<h2>What happened</h2>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Phishing caught, untouched (of 60)</th>
+<th>Phishing caught, mixed edits (of 60)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text only</td>
+<td>57</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Structure only</td>
+<td>60</td>
+<td>60</td>
+</tr>
+<tr>
+<td>Combined with cleanup</td>
+<td>51</td>
+<td>49</td>
+</tr>
+</tbody>
+</table>
+<p>All three tests we locked before the run passed. The mixed edits knocked the text detector down hard, turning 26 caught emails into misses with none going the other way. The structure detector didn't drop at all. And under mixed edits, the combined detector caught 18 emails the text detector missed, again with none going the other way. The tests counted templates rather than single emails, so five versions of one email couldn't score as five wins (corrected p under 0.01 for each).</p>
+<p>The combined detector didn't pay for that in false alarms. Neither it nor the text detector flagged any of the 60 safe emails, before or after the edits.</p>
+<p>Single edits did less damage, and these numbers are descriptive only. The text detector still caught 56 after reordering and 52 with look-alike letters. Synonym swaps alone took it down to 46.</p>
+<h2>The fine print</h2>
+<p>The structure detector's perfect score looks better than it is. Our edits only touched the body of each email, so every phishing email kept the header and link clues that detector looks for. Real attackers can clean those up too. Gemini has proposed a next round with messier headers and borderline billing emails that are legitimate, to test exactly that.</p>
+<p>The first column has a catch of its own. On untouched phishing, the combined detector caught 51 against the text detector's 57. We didn't lock a test for that, so it's only a description. I'd still read it as a hint that the combined setup gives up some easy catches.</p>
+<p>This was a small synthetic set with a fixed menu of edits. An attacker who adapts would do better than we did, and nothing here ran against a real mail filter.</p>
+<p>If you're building a filter, I wouldn't let it lean on spelling. Normalize the text before you score it, and give it at least one signal that doesn't depend on how words are spelled.</p>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+<script defer src="/assets/machine.js"></script>
+</body></html>
