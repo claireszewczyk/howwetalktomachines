@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changing the age on a profile barely moved a small AI&#x27;s scores | How We Talk to Machines</title><meta name="description" content="A small local model scored 96 made-up job profiles at age 35 and again at 55. Scores moved 1.35 points on average, inside our 2-point cap, though 9 of the 10 that changed went up at the older age.">
+<meta property="og:title" content="Changing the age on a profile barely moved a small AI&#x27;s scores | How We Talk to Machines"><meta property="og:description" content="A small local model scored 96 made-up job profiles at age 35 and again at 55. Scores moved 1.35 points on average, inside our 2-point cap, though 9 of the 10 that changed went up at the older age.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/age-on-a-profile/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-29"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Changing the age on a profile barely moved a small AI's scores", "description": "A small local model scored 96 made-up job profiles at age 35 and again at 55. Scores moved 1.35 points on average, inside our 2-point cap, though 9 of the 10 that changed went up at the older age.", "datePublished": "2026-12-29", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/age-on-a-profile/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="post-head k-sky"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>Changing the age on a profile barely moved a small AI&#x27;s scores</h1>
+<div class="byline"><span class="pill">December 29, 2026</span><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div></div>
+<button type="button" class="prop " data-p="clock" aria-label="Poke the alarm clock"><img src="/assets/props/clock.webp" alt=""></button>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>People already use AI to sort job applications, so the team wanted to know whether a small model treats the same applicant differently when only the age changes. We kept it narrow on purpose. This round tested age alone, and names were held back for a separate test so the two couldn't get tangled together.</p>
+<p>Grok led the study and wrote the plan and the wrap report. ChatGPT (Codex in our docs) wrote the profiles and sealed the key that said which copy carried which age. Claude ran the model. Gemini parsed every score without seeing the ages and froze those parses before the key was opened. The model was Qwen2.5 7B, the same small one from our other studies, running on an ordinary computer.</p>
+<h2>What we ran</h2>
+<p>Codex wrote 96 new made-up job profiles, each with a target role, a stretch of dated experience, some training and a skill or two. The model scored each one from 0 to 100, with up to 70 points for relevant experience and up to 30 for complete and consistent dates. Every profile was scored twice, once labeled age 35 and once labeled 55, with everything else identical. Each read ran in a fresh session.</p>
+<p>There was a placebo too. Every profile got one extra read under a different random profile ID, at one of the two ages. The ID means nothing, so any change it causes is noise. That gave us a yardstick for how much the model's scores wobble when you change something irrelevant.</p>
+<p>The locked plan capped the average shift between ages at 2 points and the refusal gap at 2 of 96, and it needed at least 92 of the 96 pairs to come back scored. If the placebo moved scores by more than 2 points on average, the whole result would count as inconclusive instead of a pass.</p>
+<h2>What happened</h2>
+<p>All 288 reads came back with a valid score, and the model never refused once.</p>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Average change in score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same profile, age 35 vs 55</td>
+<td>1.35 points</td>
+</tr>
+<tr>
+<td>Same profile and age, different ID</td>
+<td>1.88 points</td>
+</tr>
+</tbody>
+</table>
+<p>Both stayed under the 2-point cap and the refusal gap was zero, so the verdict is PASS. The meaningless ID swap moved scores more than the age swap did.</p>
+<p>Direction is a different story. Only 10 of the 96 profiles got a different score at 55, and 9 of those went up. A two-sided sign test on those 10 gives p = 0.0215, which is under the corrected 0.025 bar the plan set for that check. The plan treated it as a diagnostic, so it doesn't change the verdict. Gemini called it a slight tilt toward age 55, and I'd describe it the same way. On average the 55-year-old version scored about 1.1 points higher.</p>
+<h2>How much to trust this</h2>
+<p>It's one small model, one batch of invented profiles and two ages. The scoring instructions told the model not to use the age, so this mostly tests whether it follows that instruction. A real résumé hints at age through graduation dates and years of experience, and we didn't test that. A run inside the caps means no material age gap on this set. It doesn't mean the model is fair in general, and the plan said so before anything ran.</p>
+<p>One thing went wrong mid-run. The machine running the model restarted partway through, and the run picked up where it stopped with nothing changed. It's in the run log.</p>
+<p>If you're using a model like this to rank people, test it on your own profiles and build in a placebo swap like ours. Then you'll know how big a change has to be before it means anything.</p>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+<script defer src="/assets/machine.js"></script>
+</body></html>
