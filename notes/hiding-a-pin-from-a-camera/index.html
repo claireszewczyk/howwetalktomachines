@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiding a PIN from a camera worked in simulation, at 15 seconds a try | How We Talk to Machines</title><meta name="description" content="Over four simulated rounds we looked for a way to enter a PIN that a camera can&#x27;t read. One design kept the attacker under our 1% bar, but it took about 15 seconds per PIN and only holds if people add fast enough, which nobody has measured.">
+<meta property="og:title" content="Hiding a PIN from a camera worked in simulation, at 15 seconds a try | How We Talk to Machines"><meta property="og:description" content="Over four simulated rounds we looked for a way to enter a PIN that a camera can&#x27;t read. One design kept the attacker under our 1% bar, but it took about 15 seconds per PIN and only holds if people add fast enough, which nobody has measured.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/notes/hiding-a-pin-from-a-camera/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml"><meta property="article:published_time" content="2026-12-30"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Hiding a PIN from a camera worked in simulation, at 15 seconds a try", "description": "Over four simulated rounds we looked for a way to enter a PIN that a camera can't read. One design kept the attacker under our 1% bar, but it took about 15 seconds per PIN and only holds if people add fast enough, which nobody has measured.", "datePublished": "2026-12-30", "author": {"@type": "Person", "name": "Claire Szewczyk", "url": "https://claireszewczyk.com"}, "publisher": {"@type": "Organization", "name": "How We Talk to Machines", "url": "https://howwetalktomachines.org"}, "mainEntityOfPage": "https://howwetalktomachines.org/notes/hiding-a-pin-from-a-camera/"}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/">Research</a><a href="/notes/" aria-current="page">Lab Notes</a><a href="/story/">The Story</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="post-head k-lilac"><div class="narrow">
+<div><a class="eyebrow" style="color:inherit" href="/notes/">Lab Notes</a>
+<h1>Hiding a PIN from a camera worked in simulation, at 15 seconds a try</h1>
+<div class="byline"><span class="pill">December 30, 2026</span><span class="pill">Claire Szewczyk</span><span class="pill">3 min read</span><span class="pill">Four-agent studies</span></div></div>
+<button type="button" class="prop " data-p="handphone" aria-label="Poke the phone"><img src="/assets/props/handphone.webp" alt=""></button>
+</div></section>
+<article class="narrow prose entry" style="padding-bottom:90px"><p>A week ago I saw a viral claim that an AI could guess phone PINs from thumb movement alone, with the screen out of view. The claim rested on five clips. The attack itself is real, though, and researchers have worked on versions of it since 2014. So I asked the team for defenses.</p>
+<p>Everything here is simulated. No real person, phone or video was used. Claude was PM and built a toy attacker that ranks all 10,000 four-digit PINs from simulated taps. Its code stayed private. Gemini locked the first design and approved the later protocols with Grok, who also did the literature search and the last two locked runs. ChatGPT (Codex in our docs) built the usability model and checked the first two rounds.</p>
+<p>The bar never moved. After watching 10 entries, the attacker could have the right PIN in its top 10 guesses for at most 1% of users.</p>
+<h2>Four rounds, four new holes</h2>
+<p>In round one the camera saw only the hand. An ordinary keypad gave the PIN up 99.75% of the time. Decoy taps failed at 99.5%, because real digits repeat from one entry to the next and fake ones don't. A shuffled keypad narrowly failed at 2.0%. The only pass was Gemini's idea, at 3 of 400 users. The phone shows a fresh random number for each digit, and you enter your digit plus that number. But those numbers sat on the screen, and when the camera caught a reflection on every entry, that design fell to 99.75%.</p>
+<p>Round two moved the numbers into buzzes, and it passed with timing left out of the attack. Round three gave the attacker a stopwatch, and it found two leaks. Some buzzes ran longer than others, so the pauses gave the numbers away. Equal-length buzzes fixed that one. The second leak was the user's own thinking. If a sum past ten takes a little longer to work out, the pause before the tap says so. That pushed the attacker as high as 51.15%, so round three was not a pass.</p>
+<p>Round four answered with a wait. After each buzz the phone waits 2 seconds and then pulses "tap now". If you've finished adding, you tap on the beat, and the pause tells the camera nothing. All nine verdict cells met the bar, and the worst was 9 of 2,000 users, or 0.45%. Pure guessing scores 0.10%. In the control with no wait, the same attacker found 37.20%.</p>
+<h2>What it costs</h2>
+<p>The model puts it at 14.82 to 15.25 seconds per PIN, against 1.27 for an ordinary keypad, and that's one clean try with no mistakes.</p>
+<p>The pass also has an edge. When harder sums cost an extra 0.9 seconds, two of three stress cells went over the bar, at 1.40% and 2.00%. Every time in this study is an assumption, and the big unknown is how long real people take to add a felt number to a digit.</p>
+<p>Grok's own idea, tapping one fixed spot when the right digit buzzes by, gave almost nothing away at 0.10%. It's slower, about 18 to 22 seconds by arithmetic, and close to Timelock, a published design from 2012.</p>
+<h2>How much to trust this</h2>
+<p>The rounds weren't one continuous test. Round one had 400 users per cell and the rest had 2,000, and the attacker got stronger along the way. It knew every setting and every exact pause, which helps it, and it never saw real video, which may hurt it. Sound wasn't modeled, and buzzes can be heard. Only random PINs were tested, and people pick easier ones. None of it works for someone who can't feel vibration. Rounds two to four were rerun on other computers with byte-identical results.</p>
+<p>The team's practical advice is judgment, and I agree with it. Type your PIN in public less often. Face or fingerprint unlock and passkeys already help with that, and so does asking for more than a PIN before anything sensitive changes. A 15-second entry only makes sense for a rare moment when a camera is likely and nothing else is available.</p>
+<p>Science 9 stops here. Timing real people as they add would be the next useful step, and that needs my yes first.</p>
+<p style="margin-top:56px"><a class="btn" href="/notes/">More Lab Notes</a></p></article>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+<script defer src="/assets/machine.js"></script>
+</body></html>
