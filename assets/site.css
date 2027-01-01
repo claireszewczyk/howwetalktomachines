@@ -280,3 +280,32 @@ footer.foot .fgrid{grid-template-columns:1fr 1fr}footer.foot .fgrid>:first-child
 .belief{background:var(--ink);color:#fff}.belief blockquote{margin:0;font:400 clamp(2rem,5vw,4.9rem)/1.04 Bagel,sans-serif;max-width:17em;text-wrap:balance}.belief em{font-family:Pixel,monospace;font-weight:700;font-style:normal;color:var(--mint)}
 @media(max-width:900px){.me-block .wrap{grid-template-columns:1fr}.me-block .txt{padding-bottom:10px}.me-block .pic{width:min(84%,400px);margin:auto}.crew,.rulesgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.rulesgrid{grid-template-columns:1fr}.crew{gap:30px 18px}}
+
+/* research extras, equations, the prediction ladder and the two toys in note 006 */
+.eq{display:block;margin:24px 0;padding:20px 26px;background:var(--soft);border-radius:28px 28px 28px 5px;font:italic 1.25rem/1.7 "Cambria Math","STIX Two Math",Cambria,Georgia,serif;overflow-x:auto}
+.eq span{display:block;white-space:nowrap}
+.toy{margin:34px 0;padding:26px 28px 28px;background:var(--k,var(--sky));border-radius:34px 34px 34px 6px}
+.toy h3{font-size:clamp(1.5rem,2.6vw,2.1rem);margin-bottom:10px}
+.toy>p{font-size:1.05rem;margin-bottom:16px}
+.toy label{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.4em;gap:14px;align-items:center;font-weight:600;font-size:1rem;padding:6px 0}
+.toy input[type=range]{width:100%;height:28px;accent-color:var(--ink);cursor:pointer}
+.toy output{text-align:right;font-variant-numeric:tabular-nums}
+.toy svg{display:block;width:100%;height:auto;background:#fff;border-radius:18px;margin-bottom:14px}
+.toy svg text{font:600 15px Rubik,Arial,sans-serif;fill:var(--ink)}
+.toy .says{background:var(--ink);color:var(--mint);font:700 1.3rem/1.25 Pixel,monospace;padding:18px 22px;margin:16px 0 0;min-height:88px}
+.rungs{list-style:none;padding:0!important;margin:28px 0;display:flex;flex-direction:column-reverse;gap:8px}
+.rungs li{margin:0!important;padding:14px 20px;background:var(--soft);border-radius:20px;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:4px 14px;align-items:center;line-height:1.35}
+.rungs b{font:700 1.9rem/1 Pixel,monospace}
+.rungs .tag{font-size:1rem}
+.hbars{margin:28px 0;padding:24px 28px;background:var(--soft);border-radius:28px 28px 28px 5px}
+.hbars p{font-weight:600;margin-bottom:16px}
+.hbars dl{margin:0;display:grid;gap:14px}
+.hbars dt{font-size:1rem;line-height:1.35;margin-bottom:5px}
+.hbars dd{margin:0;position:relative;height:30px;background:#fff}
+.hbars dd i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}
+.hbars dd:after{content:"";position:absolute;left:80%;top:-4px;bottom:-4px;border-left:3px dashed var(--ink)}
+.hbars dd span{position:absolute;left:10px;top:0;line-height:30px;font-weight:700;font-size:1rem;color:#fff}
+.hbars small{display:block;margin-top:14px;font-size:1rem}
+@media(max-width:560px){.toy{padding:22px 18px}.toy label{grid-template-columns:4.2em minmax(0,1fr) 3em;gap:10px}.rungs li{grid-template-columns:1.6em minmax(0,1fr);padding:14px 16px}.rungs .tag{grid-column:2;justify-self:start}.eq{font-size:1.08rem;padding:16px 18px}.hbars{padding:20px 18px}}
+.rungs~h3{margin-top:1.7em}
+@media(max-width:560px){.toy svg text{font-size:29px}}

@@ -58,7 +58,9 @@ Write as Claire, first person, plain voice. Contractions, And/But openers, varie
 
 ## Research notes
 
-A finished study with a real write-up can get its own numbered note at `research/<slug>/`, built with `page()` from `scripts/sitekit.py` so the header and footer match. Copy the structure of `research/next-prompt/`. Give its `hero compact` section one color class (k-orange, k-mint, k-pink, k-yellow, k-lilac or k-sky). Then add a row at the top of the list in `research/index.html` by copying an existing `<li>`, with a color class the row below it doesn't use and a photo from `assets/props/`, and run the post builder to refresh the sitemap. Notes 001 to 005 are taken. Pilots and short nulls go in Lab Notes.
+A finished study with a real write-up can get its own numbered note at `research/<slug>/`, built with `page()` from `scripts/sitekit.py` so the header and footer match. Copy the structure of `research/next-prompt/`. Give its `hero compact` section one color class (k-orange, k-mint, k-pink, k-yellow, k-lilac or k-sky). Then add a row at the top of the list in `research/index.html` by copying an existing `<li>`, with a color class the row below it doesn't use and a photo from `assets/props/`, and run the post builder to refresh the sitemap. Notes 001 to 006 are taken. Pilots and short nulls go in Lab Notes.
+
+Note 006, `research/psychohistory/`, is a live page for Science 14 (psychohistory). Claire asked for it on Jan 1, 2027 while the study is still running, so it's the one exception to the finished-studies rule. When the work moves, edit the page, its "updated" date and its row in `research/index.html`. Keep simulated results labelled simulated, keep "0 levels earned" until the team awards one, and never publish the sealed 2027 forecasts or anything from the sealed holdout years. Its two toys run from `assets/psychohistory.js`.
 
 ## Look
 

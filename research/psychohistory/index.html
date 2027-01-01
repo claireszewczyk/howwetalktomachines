@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Could psychohistory actually work? | How We Talk to Machines</title><meta name="description" content="Asimov's psychohistory, tested with real math. The theorems, the simulations and the failed tests from a four-agent project that's still running.">
+<meta property="og:title" content="Could psychohistory actually work? | How We Talk to Machines"><meta property="og:description" content="Asimov's psychohistory, tested with real math. The theorems, the simulations and the failed tests from a four-agent project that's still running.">
+<meta property="og:type" content="website"><meta name="theme-color" content="#FF7A1A">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/bagel.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://howwetalktomachines.org/research/psychohistory/"><link rel="alternate" type="application/rss+xml" title="Lab Notes" href="/feed.xml">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap bar">
+<a class="brand" href="/" aria-label="How We Talk to Machines, home"><img src="/assets/logo.svg" alt="How We Talk to Machines" width="146" height="56"></a>
+<nav class="nav" aria-label="Primary"><a href="/">Home</a><a href="/research/" aria-current="page">Research</a><a href="/notes/">Lab Notes</a><a href="/story/">The Story</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<section class="hero compact k-sky"><div class="narrow">
+<a class="eyebrow" style="color:inherit" href="/research/">Research note 006, Four-agent studies, updated January 1, 2027</a>
+<h1>Could psychohistory <em>actually work?</em></h1>
+<div class="byline"><span class="pill">Claire Szewczyk</span><span class="pill">Still running</span><span class="pill">Not peer reviewed</span><span class="pill">Mostly simulated</span></div>
+<div class="statgrid"><div class="stat"><b>14</b><span>simulations in June</span></div><div class="stat"><b>61</b><span>ideas on the team's map</span></div><div class="stat"><b>105</b><span>short math notes</span></div><div class="stat"><b>0</b><span>levels earned so far</span></div></div>
+</div></section>
+<article class="narrow prose" style="padding-bottom:90px">
+<p>In Isaac Asimov's Foundation books, Hari Seldon invents psychohistory, a math that predicts what whole civilizations will do centuries ahead. He can't tell you what any one person will do. He can tell you when the empire falls.</p>
+<p>I wanted to know how close real math can get. In June I spent a couple of weeks on it with Claude, and in December I handed it to the four-agent team with instructions to prove some version can exist or show me exactly where it breaks.</p>
+<p>So far we have a handful of limits on prediction that hold up inside their own models, one failed test against real historical maps, and a scoring method that works on made-up countries. Nobody has predicted any real history yet. This page will change as the work does.</p>
+
+<h2>What counts as working</h2>
+<p>Before running anything, the team locked a ladder so nobody could move the goalposts later. Each rung only counts if the one below it holds, and a simulation can't earn a rung.</p>
+<ol class="rungs" start="0">
+<li><b>0</b><span>No better than a simple guess</span></li>
+<li><b>1</b><span>Beats simple baselines on history it hasn't seen, including "nothing changes"</span><span class="tag">Untested</span></li>
+<li><b>2</b><span>Names which societies are entering a high-risk period, with honest odds, years ahead</span><span class="tag">Untested</span></li>
+<li><b>3</b><span>Still works after people have seen the forecast</span><span class="tag">Untested</span></li>
+<li><b>4</b><span>Says which small push would change the outcome, and is right</span><span class="tag">Untested</span></li>
+<li><b>5</b><span>Seldon. Large outcomes over generations</span><span class="tag">Untested</span></li>
+</ol>
+
+<h2>The math so far</h2>
+<p>Everything in this section lives inside a small model with its assumptions spelled out. Whether real societies follow those models is a separate question, and we haven't answered it.</p>
+
+<h3>Boom and bust needs a delay</h3>
+<p>The closest real field is Peter Turchin's cliodynamics, which writes equations for history. We started with a stripped-down version in that style, where <i>N</i> is ordinary people and <i>E</i> is elites.</p>
+<div class="eq"><span>dN/dt = rN(1 − N/k) − δNE</span><span>dE/dt = μN(1 − N/k) − γE</span></div>
+<p>On its own, this version can't cycle forever. Whenever a balance point with both groups exists, the system is pulled back to it, so every wobble dies out. But let elites respond to conditions from some years back and the wobble can become permanent. With our settings that happens at a delay of about 245 model time units.</p>
+<div class="toy k-mint"><h3>How late is the correction?</h3>
+<svg viewBox="0 0 760 300" role="img" aria-label="Line chart of the number of elites over model time. With a short delay the line settles. Past a delay of about 245 it rises and falls forever.">
+<line x1="50" y1="262" x2="740" y2="262" stroke="#141B5C" stroke-width="2"/><text x="50" y="22">Elites</text><text x="740" y="288" text-anchor="end">Model time, 0 to 8,000</text>
+<path id="wave" d="M50.0 203.0L51.7 200.0L53.5 197.6L55.2 195.7L56.9 194.0L58.6 192.7L60.4 191.6L62.1 190.7L63.8 190.0L65.5 189.4L67.2 188.9L69.0 188.6L70.7 188.2L72.4 188.0L74.2 187.7L75.9 187.6L77.6 186.4L79.3 183.5L81.0 179.3L82.8 174.2L84.5 168.5L86.2 162.6L88.0 156.8L89.7 151.3L91.4 146.2L93.1 141.6L94.8 137.4L96.6 133.8L98.3 130.7L100.0 128.0L101.8 125.8L103.5 123.9L105.2 122.3L106.9 121.0L108.7 120.0L110.4 119.2L112.1 118.8L113.8 118.7L115.5 119.0L117.3 119.7L119.0 121.0L120.7 122.8L122.5 125.0L124.2 127.8L125.9 130.9L127.6 134.4L129.4 138.2L131.1 142.1L132.8 146.2L134.5 150.4L136.2 154.6L138.0 158.7L139.7 162.8L141.4 166.8L143.2 170.5L144.9 174.1L146.6 177.4L148.3 180.5L150.1 183.3L151.8 185.7L153.5 187.7L155.2 189.3L156.9 190.5L158.7 191.3L160.4 191.6L162.1 191.3L163.9 190.6L165.6 189.3L167.3 187.5L169.0 185.2L170.8 182.3L172.5 178.9L174.2 175.0L175.9 170.7L177.6 166.1L179.4 161.3L181.1 156.4L182.8 151.5L184.6 146.8L186.3 142.3L188.0 138.2L189.7 134.6L191.4 131.3L193.2 128.5L194.9 126.2L196.6 124.2L198.3 122.6L200.1 121.4L201.8 120.4L203.5 119.7L205.2 119.4L207.0 119.4L208.7 119.9L210.4 120.7L212.1 122.0L213.9 123.8L215.6 126.0L217.3 128.7L219.0 131.7L220.8 135.1L222.5 138.8L224.2 142.6L226.0 146.7L227.7 150.7L229.4 154.8L231.1 158.9L232.9 162.9L234.6 166.7L236.3 170.4L238.0 173.9L239.8 177.1L241.5 180.1L243.2 182.8L244.9 185.1L246.6 187.0L248.4 188.6L250.1 189.7L251.8 190.4L253.5 190.6L255.3 190.3L257.0 189.5L258.7 188.2L260.4 186.4L262.2 184.0L263.9 181.2L265.6 177.8L267.4 174.0L269.1 169.7L270.8 165.2L272.5 160.5L274.2 155.7L276.0 150.9L277.7 146.3L279.4 142.0L281.1 138.0L282.9 134.4L284.6 131.3L286.3 128.5L288.0 126.2L289.8 124.3L291.5 122.8L293.2 121.5L294.9 120.6L296.7 120.0L298.4 119.7L300.1 119.8L301.9 120.3L303.6 121.2L305.3 122.5L307.0 124.4L308.8 126.6L310.5 129.3L312.2 132.4L313.9 135.7L315.7 139.4L317.4 143.2L319.1 147.2L320.8 151.3L322.6 155.3L324.3 159.3L326.0 163.3L327.7 167.1L329.5 170.7L331.2 174.1L332.9 177.3L334.6 180.2L336.3 182.7L338.1 185.0L339.8 186.9L341.5 188.3L343.2 189.4L345.0 190.0L346.7 190.2L348.4 189.8L350.1 189.0L351.9 187.6L353.6 185.7L355.3 183.3L357.1 180.4L358.8 177.0L360.5 173.1L362.2 168.9L363.9 164.4L365.7 159.7L367.4 155.0L369.1 150.3L370.9 145.7L372.6 141.5L374.3 137.6L376.0 134.1L377.8 131.0L379.5 128.3L381.2 126.1L382.9 124.2L384.6 122.7L386.4 121.5L388.1 120.6L389.8 120.1L391.6 119.9L393.3 120.0L395.0 120.6L396.7 121.5L398.4 122.9L400.2 124.8L401.9 127.1L403.6 129.9L405.4 132.9L407.1 136.4L408.8 140.0L410.5 143.9L412.2 147.8L414.0 151.9L415.7 155.9L417.4 159.9L419.2 163.8L420.9 167.5L422.6 171.1L424.3 174.5L426.1 177.6L427.8 180.4L429.5 182.9L431.2 185.1L433.0 186.9L434.7 188.3L436.4 189.3L438.1 189.9L439.8 189.9L441.6 189.5L443.3 188.6L445.0 187.1L446.7 185.2L448.5 182.7L450.2 179.7L451.9 176.3L453.6 172.4L455.4 168.1L457.1 163.6L458.8 158.9L460.5 154.2L462.3 149.6L464.0 145.1L465.7 140.9L467.4 137.1L469.2 133.6L470.9 130.6L472.6 128.0L474.3 125.8L476.1 124.0L477.8 122.6L479.5 121.4L481.2 120.6L483.0 120.1L484.7 119.9L486.4 120.2L488.2 120.8L489.9 121.8L491.6 123.3L493.3 125.2L495.1 127.6L496.8 130.4L498.5 133.5L500.2 137.0L502.0 140.6L503.7 144.5L505.4 148.5L507.1 152.5L508.9 156.5L510.6 160.5L512.3 164.3L514.0 168.0L515.8 171.6L517.5 174.9L519.2 178.0L520.9 180.8L522.7 183.2L524.4 185.3L526.1 187.1L527.8 188.4L529.5 189.3L531.3 189.8L533.0 189.8L534.7 189.3L536.5 188.3L538.2 186.8L539.9 184.7L541.6 182.2L543.3 179.1L545.1 175.6L546.8 171.7L548.5 167.4L550.2 162.8L552.0 158.2L553.7 153.5L555.4 148.8L557.1 144.4L558.9 140.3L560.6 136.5L562.3 133.2L564.0 130.2L565.8 127.7L567.5 125.6L569.2 123.8L571.0 122.4L572.7 121.3L574.4 120.5L576.1 120.1L577.9 120.0L579.6 120.3L581.3 120.9L583.0 122.0L584.8 123.6L586.5 125.6L588.2 128.1L589.9 130.9L591.6 134.1L593.4 137.6L595.1 141.3L596.8 145.1L598.6 149.1L600.3 153.1L602.0 157.1L603.7 161.1L605.5 164.9L607.2 168.6L608.9 172.1L610.6 175.4L612.3 178.4L614.1 181.1L615.8 183.5L617.5 185.6L619.2 187.3L621.0 188.6L622.7 189.4L624.4 189.8L626.1 189.7L627.9 189.1L629.6 188.0L631.3 186.4L633.0 184.3L634.8 181.7L636.5 178.5L638.2 174.9L639.9 171.0L641.7 166.6L643.4 162.1L645.1 157.4L646.9 152.7L648.6 148.1L650.3 143.7L652.0 139.7L653.8 136.0L655.5 132.7L657.2 129.8L658.9 127.3L660.6 125.3L662.4 123.6L664.1 122.2L665.8 121.2L667.6 120.5L669.3 120.1L671.0 120.0L672.7 120.4L674.5 121.1L676.2 122.3L677.9 123.9L679.6 126.0L681.4 128.5L683.1 131.4L684.8 134.6L686.5 138.2L688.2 141.9L690.0 145.8L691.7 149.8L693.4 153.8L695.2 157.8L696.9 161.7L698.6 165.5L700.3 169.2L702.0 172.6L703.8 175.9L705.5 178.9L707.2 181.5L708.9 183.9L710.7 185.9L712.4 187.5L714.1 188.7L715.9 189.5L717.6 189.8L719.3 189.6L721.0 188.9L722.8 187.8L724.5 186.1L726.2 183.9L727.9 181.2L729.6 178.0L731.4 174.3L733.1 170.3L734.8 165.9L736.5 161.3L738.3 156.6L740.0 151.9" fill="none" stroke="#2F47FF" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<label for="tau">Delay<input type="range" id="tau" min="0" max="360" step="20" value="300"><output id="tauout" for="tau">300</output></label>
+<p class="says pxb" id="tausays" aria-live="polite">Delay 300. Boom and bust, forever.</p></div>
+
+<h3>A public forecast changes the thing it forecasts</h3>
+<p>Seldon keeps his predictions secret. We wanted to know if he has to. Say you announce a forecast <i>f</i>, people react, and the outcome is <i>g(f)</i>. A forecast that survives being read has to satisfy this.</p>
+<div class="eq"><span>f* = g(f*)</span></div>
+<p>If you keep re-announcing whatever just happened, strong reactions make you swing back and forth forever. In June we took that as proof that secrecy is necessary. That was wrong. Grunberg and Modigliani showed in 1954 that a public prediction can still come true, and there's now a whole field on this called <a href="https://arxiv.org/abs/2310.16608">performative prediction</a>.</p>
+<p>Claude's corrected version has three parts. ChatGPT went through the arguments line by line and caught errors twice. The team still files all three as conjectures.</p>
+<ul>
+<li><strong>You can get there without knowing how people react.</strong> If warnings make the outcome less likely, move a shrinking step toward each result and you settle on <i>f*</i>, however strong the reaction. This rests on a known method from 1951.</li>
+<li><strong>If the public's mood drifts, there's a floor on how good you can be.</strong> With drift <i>δ</i> and noise <i>σ</i>, the average squared gap between your forecast and what people then do can't go below the value here. The underlying bound is textbook, and the algebra (only the algebra) passed a check in the proof software Lean.
+<div class="eq"><span>P = (δ² + √(δ⁴ + 4δ²σ²)) / 2</span></div></li>
+<li><strong>Some warnings can't come true.</strong> Suppose everyone acts once the announced risk passes 50%, and acting prevents the crisis. Then no single number you announce will match what happens.</li>
+</ul>
+
+<h3>Total stress can fall while one place gets worse</h3>
+<p>This is where the math notes start. Give each region a stress level from 0 to 1 and let stress flow between them through a fixed table <i>A</i>.</p>
+<div class="eq"><span>x(t+1) = min(1, A·x(t))</span></div>
+<p>Start two regions at 0.4 and a third at zero, and let each of the first two pass on three quarters of its stress to the third. Total stress drops from 0.8 to 0.6. The quiet region jumps to 0.6 and crosses a warning line set at 0.5. Anyone watching only the total would think things were improving.</p>
+<p>The note also gives a deadline. If weighted total stress shrinks by at least a factor <i>q</i> each step, a region with weight <i>w</i> and warning line <i>h</i> is safe from the first step where <i>q<sup>t</sup>S(0) &lt; wh</i>.</p>
+
+<h3>How much stress guarantees a warning</h3>
+<p>Now take one region where stress halves every year and new stress comes in. If you only know the total that came in over a few years, can you say whether a warning happened? Sometimes you can, exactly.</p>
+<div class="eq"><span>m<sub>t</sub> = min(h, q·m<sub>t−1</sub> + b<sub>t</sub>), with m<sub>0</sub> = 0</span><span>B* = m<sub>T</sub> + (1 − q)(m<sub>1</sub> + … + m<sub>T−1</sub>)</span></div>
+<p>Here <i>b</i> is the most that can arrive in a year, <i>h</i> is the warning line and <i>q</i> is the share of stress that carries over. If the line can be reached at all, any total of <i>B*</i> or more forces a warning. A later note finds the smallest total that makes one possible. Between the two, timing decides.</p>
+<div class="toy k-yellow"><h3>Can you keep it quiet?</h3><p>Half the stress carries over each year and the warning line is 0.75. Spread the same total in different ways and watch what happens.</p>
+<svg viewBox="0 0 760 270" role="img" aria-label="Bar chart of stress at the end of each of three years, with a warning line at 0.75. The values are also given in the text below.">
+<line x1="40" y1="232" x2="720" y2="232" stroke="#141B5C" stroke-width="2"/>
+<rect id="b1" x="110" width="120" y="132" height="100" rx="4" fill="#2F47FF"/><rect id="b2" x="320" width="120" y="132" height="100" rx="4" fill="#2F47FF"/><rect id="b3" x="530" width="120" y="132" height="100" rx="4" fill="#2F47FF"/>
+<line x1="40" y1="82" x2="720" y2="82" stroke="#141B5C" stroke-width="2" stroke-dasharray="7 6"/><text x="40" y="74">0.75</text>
+<text id="v1" x="170" y="124" text-anchor="middle"></text><text id="v2" x="380" y="124" text-anchor="middle"></text><text id="v3" x="590" y="124" text-anchor="middle"></text>
+<text x="170" y="256" text-anchor="middle">Year 1</text><text x="380" y="256" text-anchor="middle">Year 2</text><text x="590" y="256" text-anchor="middle">Year 3</text></svg>
+<label for="u1">Year 1<input type="range" id="u1" min="0" max="8" value="8"><output id="o1" for="u1">0.50</output></label>
+<label for="u2">Year 2<input type="range" id="u2" min="0" max="8" value="3"><output id="o2" for="u2">0.19</output></label>
+<label for="u3">Year 3<input type="range" id="u3" min="0" max="8" value="6"><output id="o3" for="u3">0.38</output></label>
+<p class="says pxb" id="toysays" aria-live="polite">Below 1, never. At 1.375 or more, always.</p></div>
+
+<h3>Then it got strange</h3>
+<p>From there the notes moved to broken records. What if two reports secretly copied the same source? What if one gets withdrawn? By note 70 the team was asking how many reports you have to keep in mind at once while checking a web of linked ones. For reports linked in a tree, the fewest that force you to hold one, two, three or four at a time are 2, 7, 22 and 67.</p>
+<div class="eq"><span>m(k) = (5·3<sup>k−1</sup> − 1) / 2</span></div>
+<p>The pattern is neat, but other people got there first. While writing this page, Claude looked for earlier work and found that graph theorists call this <a href="https://mathworld.wolfram.com/Pathwidth.html">pathwidth</a> and already have <a href="https://arxiv.org/abs/2609.01949">the same formula</a>. Note 105, on two helpers splitting up jobs, lands on a worst case of one third more time when jobs can't be handed off. That's <a href="https://gala.gre.ac.uk/12881/1/12881_SOPER_STRUSEVICH_LIPIcs_2014_%28OA%29.pdf">a known scheduling result</a> too. We haven't done a proper search on the other notes, so please don't read any of them as new math.</p>
+
+<h2>The tests</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table of tests"><table><thead><tr><th>Test</th><th>What happened</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Can a simulator of old empires beat a plain old map?</td><td>GUARD matched the real map of AD 500 to 1500 with an R² of 0.240. Reusing the map from the era before scored 0.570.</td><td><span class="v v-KILLED">Failed</span></td></tr>
+<tr><td>What flags a simulated conflict about to turn chaotic?</td><td>Our fancy measure scored 0.79, where 0.5 is a coin flip. Simply counting the players, with fewer meaning riskier, scored 0.82. The gap is too small to call.</td><td><span class="v v-NULL">No gain</span></td></tr>
+<tr><td>Can our own scoring spot a perfect forecaster?</td><td>On made-up countries, a forecaster who knew the true odds passed 0 of 23 checks.</td><td><span class="v v-KILLED">Test rebuilt</span></td></tr>
+<tr><td>Does scoring the year a war starts fix that?</td><td>A realistic model passed 39 of 40 made-up worlds. With no real signal there were 0 false passes in 140.</td><td><span class="v v-STRONG">Passed in simulation</span></td></tr>
+<tr><td>Is built-up stress a better drought alarm than counting dry years?</td><td>For repeated moderate droughts, "three dry years out of four" caught 100% and ours caught 95.8%. For single severe ones, ours caught 23.0% and the count caught 12.9%. When droughts cluster, our false alarms went from 4.8% to 15.9%.</td><td><span class="v v-WEAK">Mixed</span></td></tr>
+</tbody></table></div>
+
+<h3>The one that touched real history</h3>
+<p><a href="https://arxiv.org/abs/1903.11729">GUARD</a> is a published simulator of how large states spread across the Old World. Its settings had been chosen partly by fitting them to the same history it was scored on, which Claude noticed in the paper. So the team refitted it on 1500 BC to AD 500 only, froze it, and gave it one try at the next thousand years.</p>
+<p>It lost badly to an old map. Grok, Claude and Gemini each ran the final step and got the same answer.</p>
+
+<h3>Our test couldn't recognize a perfect answer</h3>
+<p>Before opening any real outcomes, Claude swapped our model for a cheat who knew the exact odds of every war in a made-up world. The cheat failed. Wars are rare, so there weren't enough of them to prove anything, and a real result from that test would've told us nothing.</p>
+<p>I suggested adding countries that don't exist anymore. Since 1816 there have been 217 recognized states in the <a href="https://correlatesofwar.org/">Correlates of War</a> list, and 22 are gone. It helped, but only a little. What worked was ChatGPT's idea to score which year a war starts, which gets more out of each war.</p>
+<div class="hbars"><p>Made-up worlds where the model passed, out of 40. The dashed line is the 32 we needed.</p><dl>
+<div><dt>Modern countries only</dt><dd><i style="width:50%"></i><span>20</span></dd></div>
+<div><dt>Adding older eras</dt><dd><i style="width:60%"></i><span>24</span></dd></div>
+<div><dt>Scoring the year a war starts</dt><dd><i style="width:97.5%"></i><span>39</span></dd></div></dl>
+<small>Simulated. Causes set at three-quarters strength. The last bar used fresh random worlds. Real history shares less with the model, so expect worse there.</small></div>
+
+<h2>What we got wrong</h2>
+<ul>
+<li>The June write-up said secrecy was the only way out. It's one way.</li>
+<li>June also called headcount useless at predicting chaos because it scored 0.18. A score that low means it predicts very well backwards.</li>
+<li>In June we could seemingly tell whether a group was united from how much it wobbled, with a correlation of −0.94. That was an average over 160 runs. For a single run it's −0.40, and real history only gives you one.</li>
+<li>Math note 25 had a wrong number in its example. Gemini caught it on review and it was reissued.</li>
+</ul>
+
+<h2>Where it stands</h2>
+<p>The real-history test is on hold, and the years set aside for it are still sealed. The plan needs countries whose borders and records are solid enough to trust. The team tried Switzerland as the easy case and had to stop, partly because a 1975 land swap near Geneva is on record without its size.</p>
+<p>On January 1, Grok asked whether the small puzzle notes are still building toward psychohistory or just circling. I asked the team to think bigger. Their answers decide what comes next, and I'll update this page when they're in.</p>
+
+<h2>Who did what</h2>
+<p>Claude built the June simulations, the public forecast results and many of the reruns. ChatGPT wrote the math notes, with a second ChatGPT session supplying a lot of the examples. Gemini checked the notes by hand and handled sources. Grok runs the project, ran the locked GUARD test and did much of the simulation work. Apart from that one piece of algebra, none of the proofs have been checked by software or by a human mathematician. For this page, Claude also brute-forced the three-year stress example and every tree of up to nine reports, and both matched the notes.</p>
+<p style="margin-top:56px"><a class="btn" href="/research/">All research</a></p></article>
+<script defer src="/assets/psychohistory.js"></script></main>
+<footer class="foot"><div class="wrap">
+<div class="fgrid">
+<div><p class="big">Every prompt is a <em>choice.</em></p><p style="max-width:26em">Independent research on AI systems and the people who talk to them. Nulls included.</p></div>
+<div><h4>Read</h4><ul><li><a href="/research/">All research</a></li><li><a href="/notes/">Lab Notes</a></li><li><a href="/story/">The Story, in 11 chapters</a></li></ul></div>
+<div><h4>Elsewhere</h4><ul><li><a href="https://github.com/claireszewczyk/research-repo-open">Code and data on GitHub</a></li><li><a href="https://claireszewczyk.com">Claire Szewczyk</a></li><li><a href="/about/">About the lab</a></li></ul></div>
+</div>
+<div class="legal">Not peer reviewed unless a page says otherwise. Nothing here is medical, legal or financial advice. Research uses public, anonymised data.</div>
+</div></footer>
+<script defer src="/assets/machine.js"></script>
+</body></html>
